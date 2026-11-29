@@ -21,6 +21,7 @@ Exit codes: 0 = clean, 4 = drift found (report still written),
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import os
 import re
@@ -127,6 +128,8 @@ def resolve_tool(explicit: Optional[str]) -> Optional[List[str]]:
     found = shutil.which("cronpulse")
     if found:
         return [found]
+    if importlib.util.find_spec("cronpulse") is not None:
+        return [sys.executable, "-m", "cronpulse"]
     return None
 
 
