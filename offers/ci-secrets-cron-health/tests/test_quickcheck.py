@@ -122,5 +122,90 @@ class ReportTests(unittest.TestCase):
         self.assertIn("Error", report)
 
 
+class SecretsReportTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.repo = self.root / "repo"
+        self.repo.mkdir()
+        (self.repo / "app.py").write_text("print('hello')\n", encoding="utf-8")
+
+    def tearDown(self) -> None:
+        self.tmp.cleanup()
+
+    def fake_tool(self, payload: dict, code: int) -> str:
+        script = self.root / "fake_leak.py"
+        script.write_text(
+            "import json, sys\n"
+            f"print(json.dumps({payload!r}))\n"
+            f"sys.exit({code})\n",
+            encoding="utf-8",
+        )
+        return f"{sys.executable} {script}"
+
+    def run_main(self, *args: str) -> tuple[int, str]:
+        out = self.root / "report.md"
+        code = quickcheck.main([*args, "--out", str(out)])
+        return code, out.read_text(encoding="utf-8")
+
+    def test_findings_report_exit_4_and_redacted(self) -> None:
+        token = "ghp_" + "c" * 24
+        payload = {
+            "tool": "leakpulse",
+            "version": "0.5.0",
+            "scanned": {"files": 1, "commits": 0},
+            "summary": {"total": 1, "high": 1, "medium": 0, "low": 0},
+            "findings": [
+                {
+                    "rule": "github-token",
+                    "severity": "high",
+                    "path": "app.py",
+                    "line": 1,
+                    "match": token,
+                    "description": "GitHub token",
+                }
+            ],
+        }
+        tool = self.fake_tool(payload, 1)
+        code, report = self.run_main(
+            "--repo", str(self.repo), "--secrets", "--leakpulse", tool
+        )
+        self.assertEqual(code, 4)
+        self.assertIn("secrets scan | findings | 1", report)
+        self.assertIn("Findings (1)", report)
+        self.assertIn("github-token", report)
+        self.assertIn("app.py:1", report)
+        self.assertNotIn(token, report)
+        self.assertIn("exit 1", report)
+
+    def test_clean_secrets_exit_0(self) -> None:
+        payload = {
+            "tool": "leakpulse",
+            "version": "0.5.0",
+            "scanned": {"files": 1, "commits": 0},
+            "summary": {"total": 0, "high": 0, "medium": 0, "low": 0},
+            "findings": [],
+        }
+        tool = self.fake_tool(payload, 0)
+        code, report = self.run_main(
+            "--repo", str(self.repo), "--secrets", "--leakpulse", tool
+        )
+        self.assertEqual(code, 0)
+        self.assertIn("secrets scan | clean | 0 | 1 | 0", report)
+
+    def test_secrets_without_repo_exits_2(self) -> None:
+        tool = self.fake_tool({"summary": {}, "findings": []}, 0)
+        code, report = self.run_main("--secrets", "--leakpulse", tool)
+        self.assertEqual(code, 2)
+        self.assertIn("--secrets requires --repo", report)
+
+    def test_missing_leakpulse_exits_2(self) -> None:
+        code, report = self.run_main(
+            "--repo", str(self.repo), "--secrets", "--leakpulse", "/nonexistent/leakpulse"
+        )
+        self.assertEqual(code, 2)
+        self.assertIn("LeakPulse not found", report)
+
+
 if __name__ == "__main__":
     unittest.main()
