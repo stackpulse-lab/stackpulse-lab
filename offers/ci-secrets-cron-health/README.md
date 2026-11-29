@@ -86,6 +86,28 @@ cronpulse timer-drift /etc/systemd/system --expect templates/timers.example.json
 退出码约定：`0` 通过，`1` 扫描命中，`2` 输入非法/不可读，`3` 永不触发，`4` 漂移或告警。
 注意管道会吞掉退出码，脚本里用 `set -o pipefail` 或 `PIPESTATUS[0]`。
 
+## 6.1 自助快速体检：`quickcheck.py`
+
+不想先装工具、也不想把输出贴来贴去？本目录的 `quickcheck.py` 只用标准库，调用 CronPulse 的
+`drift` / `timer-drift`，把 JSON 变成一份可直接放进工单的 Markdown 报告：
+
+```bash
+python3 quickcheck.py \
+  --repo /srv/app \
+  --crontab /etc/crontab --system --expect-cron templates/cron-manifest.example.json \
+  --timers /etc/systemd/system --expect-timers templates/timers.example.json \
+  --out quickcheck-report.md
+# 报告写出后按整体结论退出：0 一致 / 4 有漂移 / 2 工具缺失或输入非法
+```
+
+- **只读**：不修改 crontab / timer，不重启服务，不读取任何凭据，不访问网络。
+- **先脱敏再落盘**：常见令牌（`ghp_*`、`sk-*`、`AKIA*`、`key=value`、飞书/企微/钉钉 Webhook）
+  在命令与 stderr 进入报告前即被掩码，避免二次泄露。
+- **证据齐全**：汇总表给出 `missing / unexpected / changed / duplicates / never_fires` 计数，
+  明细附文件名与行号，末尾保留实际命令与退出码。
+- **可自测**：`PYTHONPATH=<cronpulse>/src python3 -m unittest discover -s tests -v`
+  覆盖脱敏、干净/漂移/错误三条路径；`selftest.py` 同时校验模板与链接。
+
 ## 7. 参考材料
 
 - [密钥泄露后的 10 分钟](../../articles/secret-leak-10min.zh.md)
@@ -97,7 +119,7 @@ cronpulse timer-drift /etc/systemd/system --expect templates/timers.example.json
 
 A fixed-scope engagement for small teams that have production repos and Linux hosts but no dedicated security/ops engineer.
 
-- **Free (MIT)**: the open-source tools plus every template in this directory.
+- **Free (MIT)**: the open-source tools plus every template in this directory, including `quickcheck.py` (read-only Markdown drift report, redacted before writing).
 - **Light audit — 499 CNY**: one repository and one host; written findings with commands, exit codes and redacted output.
 - **Landing support — from 1500 CNY**: up to three repositories, CI workflow guidance, baseline review, two Q&A rounds within 30 days.
 - **Never included**: handling real credentials, production access, penetration testing, compliance certification, or rewriting customer Git history.

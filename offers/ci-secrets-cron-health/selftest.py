@@ -20,6 +20,8 @@ ROOT = Path(__file__).resolve().parent
 REQUIRED = [
     "README.md",
     "selftest.py",
+    "quickcheck.py",
+    "tests/test_quickcheck.py",
     "templates/intake.yml",
     "templates/audit-checklist.md",
     "templates/delivery-report.md",
