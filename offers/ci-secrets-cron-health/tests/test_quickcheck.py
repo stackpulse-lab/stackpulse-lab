@@ -116,6 +116,20 @@ class ReportTests(unittest.TestCase):
         self.assertIn("systemd timer drift", report)
         self.assertIn("Missing (1)", report)
 
+    def test_timer_change_shows_calendar_diff(self) -> None:
+        units = self.root / "units"
+        units.mkdir()
+        (units / "backup.timer").write_text(
+            "[Timer]\nOnCalendar=weekly\nUnit=backup.service\n", encoding="utf-8"
+        )
+        expect = self.write(
+            "timers.json",
+            json.dumps({"timers": [{"name": "backup.timer", "calendar": "daily", "service": "backup.service"}]}),
+        )
+        code, report = self.run_main("--timers", str(units), "--expect-timers", str(expect))
+        self.assertEqual(code, 4)
+        self.assertIn("calendar expected `daily` -> actual `weekly`", report)
+
     def test_missing_tool_exits_2(self) -> None:
         code, report = self.run_main("--crontab", "x", "--expect-cron", "y", "--cronpulse", "/nonexistent/cronpulse")
         self.assertEqual(code, 2)

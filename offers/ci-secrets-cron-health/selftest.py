@@ -21,7 +21,10 @@ REQUIRED = [
     "README.md",
     "selftest.py",
     "quickcheck.py",
+    "demo.py",
     "tests/test_quickcheck.py",
+    "tests/test_demo.py",
+    "samples/quickcheck-report.example.md",
     "templates/intake.yml",
     "templates/audit-checklist.md",
     "templates/delivery-report.md",
@@ -97,6 +100,20 @@ def check_secrets(errors: list[str]) -> None:
                 errors.append(f"{path.relative_to(ROOT)}: looks like a real credential ({pattern.pattern[:24]}…)")
 
 
+def check_sample(errors: list[str], notes: list[str]) -> None:
+    path = ROOT / "samples/quickcheck-report.example.md"
+    if not path.is_file():
+        return
+    text = path.read_text(encoding="utf-8")
+    if "Overall exit code: `4`" not in text:
+        errors.append("sample report: expected the demo's exit-4 header")
+    if "secrets scan | findings | 1" not in text:
+        errors.append("sample report: expected one synthetic secret finding")
+    if not text.strip():
+        errors.append("sample report: empty")
+    notes.append("sample report: exit-4 demo report present")
+
+
 def check_links(errors: list[str], notes: list[str]) -> None:
     checked = 0
     for path in sorted(ROOT.rglob("*.md")):
@@ -119,6 +136,7 @@ def main() -> int:
     check_files(errors)
     check_json(errors, notes)
     check_yaml(errors, notes)
+    check_sample(errors, notes)
     check_secrets(errors)
     check_links(errors, notes)
 

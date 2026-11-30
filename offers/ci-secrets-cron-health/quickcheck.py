@@ -358,6 +358,13 @@ def _fmt_entry(kind: str, entry: Dict[str, Any]) -> str:
         detail = f"`{command}`"
     elif entry.get("calendar"):
         detail = f"`{entry.get('calendar')}`"
+    elif entry.get("expected_calendar") or entry.get("actual_calendar"):
+        expected_calendar = entry.get("expected_calendar") or "?"
+        actual_calendar = entry.get("actual_calendar") or "?"
+        detail = (
+            f"`{entry.get('name') or '?'}` calendar "
+            f"expected `{expected_calendar}` -> actual `{actual_calendar}`"
+        )
     else:
         detail = "`(no command/calendar)`"
     expected = entry.get("expected_schedule")
@@ -366,6 +373,13 @@ def _fmt_entry(kind: str, entry: Dict[str, Any]) -> str:
         detail += f" expected `{expected or '?'}` -> actual `{actual or '?'}`"
     if entry.get("service"):
         detail += f" service `{entry['service']}`"
+    elif (entry.get("expected_service") or entry.get("actual_service")) and (
+        entry.get("expected_service") != entry.get("actual_service")
+    ):
+        detail += (
+            f" service expected `{entry.get('expected_service') or '?'}`"
+            f" -> actual `{entry.get('actual_service') or '?'}`"
+        )
     line = entry.get("line")
     source = entry.get("source")
     location = ""

@@ -111,6 +111,26 @@ python3 quickcheck.py \
 - **可自测**：`PYTHONPATH=<cronpulse>/src python3 -m unittest discover -s tests -v`
   覆盖脱敏、干净/漂移/错误与密钥命中/基线路径；`selftest.py` 同时校验模板与链接。
 
+## 6.2 30 秒看到交付物：`demo.py` 合成演示
+
+不想先交出任何仓库？`demo.py` 在临时目录里造一个**合成**仓库（假 Token 运行时生成）、
+一份漂移的 crontab 与一组漂移的 timer，完整跑两遍：
+
+```bash
+# 需要本机已装 CronPulse/LeakPulse；也可用 CRONPULSE / LEAKPULSE 指向源码
+PYTHONPATH=<cronpulse>/src:<leakpulse>/src \
+CRONPULSE="python3 -m cronpulse" LEAKPULSE="python3 -m leakpulse" \
+python3 demo.py
+# before remediation: exit 4 (drift + 1 high finding)
+# after remediation:  exit 0 (baseline suppresses the known finding)
+```
+
+- 第一遍：crontab/timer 有 `missing / unexpected / changed`，仓库里有 1 条 high 命中，整体退出 `4`。
+- 第二遍：修正清单、给已知命中写基线后整体退出 `0`——即付费档的验收口径。
+- 演示全程不联网、不写客户目录；临时目录退出即删除，假 Token 不会落盘到仓库。
+- 生成的脱敏样例报告：[`samples/quickcheck-report.example.md`](samples/quickcheck-report.example.md)
+  （可先看格式，再决定是否预约体检）。
+
 ## 7. 参考材料
 
 - [密钥泄露后的 10 分钟](../../articles/secret-leak-10min.zh.md)
@@ -122,7 +142,7 @@ python3 quickcheck.py \
 
 A fixed-scope engagement for small teams that have production repos and Linux hosts but no dedicated security/ops engineer.
 
-- **Free (MIT)**: the open-source tools plus every template in this directory, including `quickcheck.py` (read-only Markdown report for secrets + schedule drift, redacted before writing).
+- **Free (MIT)**: the open-source tools plus every template in this directory, including `quickcheck.py` (read-only Markdown report for secrets + schedule drift, redacted before writing) and `demo.py` (synthetic before/after run, exit `4` → `0`, sample report in `samples/`).
 - **Light audit — 499 CNY**: one repository and one host; written findings with commands, exit codes and redacted output.
 - **Landing support — from 1500 CNY**: up to three repositories, CI workflow guidance, baseline review, two Q&A rounds within 30 days.
 - **Never included**: handling real credentials, production access, penetration testing, compliance certification, or rewriting customer Git history.
