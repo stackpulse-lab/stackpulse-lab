@@ -10,6 +10,7 @@ Practical ops and developer-tooling write-ups with reproducible commands and out
 | 2026-11-27 | [存量仓库接入密钥扫描：基线模式 10 分钟落地](legacy-repo-baseline.zh.md) | [Adopting a secret scanner in a legacy repo](legacy-repo-baseline.en.md) | 基线指纹、增量 CI、轮换与路径边界、运维约定 |
 | 2026-11-28 | [定时任务没跑：DST 缺 02:30 与 systemd timer 清单漂移排查实录](cronpulse-dst-timer-drift.zh.md) | [When the schedule did not run: DST gaps and systemd timer drift](cronpulse-dst-timer-drift.en.md) | DST gap/overlap、真实偏移、timer 清单漂移、退出码分级 |
 | 2026-12-02 | [为什么定时任务静默失败最致命：零依赖心跳监控 + 在线 DST 体检](pulsewatch-heartbeat-dst.zh.md) | [Why silent cron failures are the expensive ones](pulsewatch-heartbeat-dst.en.md) | 心跳/dead man's switch、down/recovered 去重、DST gap/overlap、在线体检与 SVG 徽章 |
+| 2026-12-02 | [不背 `ss` 参数：用零依赖 PortPulse 排查端口冲突与基线漂移](portpulse-port-conflict-baseline.zh.md) | [Stop memorizing ss flags: port inventory, conflicts, and baseline drift](portpulse-port-conflict-baseline.en.md) | 端口清单与归因、`missing`/`unexpected`/`changed`/`conflict`、只读 `/proc`、CI 退出码 |
 
 ## 约定 / Conventions
 
