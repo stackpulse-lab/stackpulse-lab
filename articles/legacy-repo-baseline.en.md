@@ -276,3 +276,12 @@ MIT, zero dependencies, runs locally: <https://github.com/stackpulse-lab/leakpul
 ```bash
 pip install leakpulse==0.5.0
 ```
+
+
+## Reader note: treat the baseline as a prioritized rotation backlog, not a permanent ignore list
+
+> Thanks to Dev.to reader `techblendconsult` for highlighting a critical operational caveat: every fingerprint inside `.leakpulse-baseline.json` represents a secret that is **probably still live** until proven revoked.
+
+Practical habit:
+1. Immediately after generating `.leakpulse-baseline.json`, triage existing hits by **blast radius (what each key can reach)** — rotate cloud root/admin keys, production DB credentials, and deploy tokens first (P0), then clear lower-privilege or retired keys in subsequent sprints.
+2. After each rotation, regenerate the baseline (`leakpulse scan --write-baseline .leakpulse-baseline.json`) and expect `count` to shrink monotonically in code review — turning the baseline into an auditable rotation burn-down list instead of a permanent ignore file.

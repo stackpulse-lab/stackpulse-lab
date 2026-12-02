@@ -236,3 +236,12 @@ repos:
 ```bash
 pip install leakpulse==0.5.0
 ```
+
+
+## 社区补充：把基线当成「按权限排序的轮换待办」，而非永久忽略表
+
+> 感谢 Dev.to 读者 `techblendconsult` 在本文讨论中的提醒：基线文件里记录的每一条指纹，**在证实已轮换之前都应默认视作仍可能有效的活跃密钥**。
+
+落地建议：
+1. 生成 `.leakpulse-baseline.json` 后，立刻按**爆炸半径（密钥可触达的权限范围）**给存量命中排优先级：云厂商主 AK / 生产数据库 / 支付与 CI 管理员 Token 排 P0，当天轮换；只读或已下线环境的测试凭据排 P1/P2，按迭代清零。
+2. 每次轮换并移除旧凭据后，重新运行 `leakpulse scan --write-baseline .leakpulse-baseline.json`，在 PR 里要求 `count` **只减不增**——把基线变成一份可追踪、会不断缩小的轮换待办清单，而不是永久的“白名单垃圾桶”。
