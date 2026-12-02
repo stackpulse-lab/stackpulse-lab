@@ -60,6 +60,15 @@
 
 详见 [交付包说明与模板](offers/ci-secrets-cron-health/README.md)。
 
+### 服务：PulseWatch Pro 心跳监控订阅
+
+不想自己盯着「今天跑没跑」？PulseWatch Pro 提供托管心跳监控：**9.9 CNY/月 · 49 CNY/年，50 个监控位**（免费版 3 个）。
+
+- 任务成功后 `curl` 一次，超时未上报即告警；`down` / `recovered` 每次状态变化只通知一次。
+- 离线 HMAC 激活码（`pw1.…`），不依赖联网校验；签名密钥只留在服务端。
+- 购买、签发与激活步骤、退款/续费/数据边界见 [购买与交付手册](offers/pulsewatch-pro/README.md)。
+- 试运营：爱发电商品页需管理员上架后生效；可用前按手册走 GitHub Issue 预约，不预先收款。
+
 ### 为什么值得关注
 
 - 每个仓库都有**完整 README、变更日志与单元测试**，不是一次性脚本。
@@ -128,6 +137,14 @@ A fixed-scope "stop the bleeding + reconcile the schedule" package for teams of 
 - **Boundaries**: read-only audit; we never handle real credentials, log in to production, manage secrets, or rewrite Git history.
 
 See the [offer page and templates](offers/ci-secrets-cron-health/README.md).
+
+### Service: PulseWatch Pro heartbeat subscription
+
+Hosted dead-man's-switch monitoring: **9.9 CNY/month or 49 CNY/year for 50 monitors** (free: 3). Ping once after each successful job; if the ping is late, you get one alert, and one recovery notice when it returns.
+
+- Offline HMAC license keys (`pw1.…`); the signing secret never leaves the operator's server.
+- Purchase, issuance, activation, refund/renewal and data boundaries: [purchase & delivery manual](offers/pulsewatch-pro/README.md).
+- Trial status: the Afdian listing requires an administrator to publish it; until then the manual's GitHub Issue reservation path applies and no payment is collected in advance.
 
 ### Why follow
 

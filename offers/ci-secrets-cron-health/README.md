@@ -133,6 +133,7 @@ python3 demo.py
 
 ## 7. 参考材料
 
+- [PulseWatch Pro 购买与交付手册](../pulsewatch-pro/README.md)（9.9 CNY/月 · 49 CNY/年，50 个心跳监控位）
 - [密钥泄露后的 10 分钟](../../articles/secret-leak-10min.zh.md)
 - [存量仓库接入密钥扫描：基线模式](../../articles/legacy-repo-baseline.zh.md)
 - [定时任务没跑：DST 与 systemd timer 漂移](../../articles/cronpulse-dst-timer-drift.zh.md)
@@ -147,5 +148,6 @@ A fixed-scope engagement for small teams that have production repos and Linux ho
 - **Landing support — from 1500 CNY**: up to three repositories, CI workflow guidance, baseline review, two Q&A rounds within 30 days.
 - **Never included**: handling real credentials, production access, penetration testing, compliance certification, or rewriting customer Git history.
 - **Acceptance**: a runtime-generated fake token must be blocked by the gate, and the drift check must exit `0` after remediation (`4` before).
+- **Ongoing monitoring**: subscribe to [PulseWatch Pro](../pulsewatch-pro/README.md) — 9.9 CNY/month or 49 CNY/year for 50 heartbeat monitors.
 
 Contact: open an issue titled “Cooperation” in any StackPulse Lab repository.
