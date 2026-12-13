@@ -3,7 +3,7 @@
 > 只填下面这些字段。**不要**填写服务器密码、API Key、Webhook 完整地址、`.env` 内容或任何真实凭据。
 > Fill in these fields only. **Never** include passwords, API keys, full webhook URLs, `.env` contents or any credential.
 
-- 订单号 / Order id（爱发电订单号，或预约 Issue 编号）：`<order-id>`
+- 订单号 / Order id（爱发电订单号；人工兜底时填 Issue 编号）：`<order-id>`
 - 接收激活码的邮箱 / License email（必须与登录控制台账户一致）：`<you@example.com>`
 - 套餐 / Plan：`月付 30 天` 或 `年付 365 天`
 - 部署方式 / Deployment：`托管 hosted` 或 `自部署 self-hosted`

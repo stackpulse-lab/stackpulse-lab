@@ -5,7 +5,8 @@
 
 - 在线控制台：<https://hook.kogasa.xyz>
 - 开源核心（MIT）：<https://github.com/stackpulse-lab/pulsewatch>
-- 状态：**试运营**。爱发电商品页需管理员完成上架后生效；在商品页可用之前，按 §3 走 GitHub Issue 预约，不预先收款。
+- 购买入口：爱发电商品页 <https://afdian.com/a/stackpulse-lab>（月付 `¥9.90/月`、年付 `¥49.00/年` 两档已上架）
+- 状态：**已上线（试运营价格）**。下单时填写接收激活码的邮箱，支付成功后服务端自动签发并邮件发送；超过 10 分钟未收到再按 §3 走人工兜底。
 - 免费在线 Cron/systemd/DST 体检不需要账号，也不受本手册价格影响。
 
 ---
@@ -33,20 +34,32 @@ Pro **不包含**：代管客户的服务器、读取生产凭据、替客户重
 1. **激活码**：`pw1.<payload>.<signature>`，载荷含签发邮箱、套餐、签发时间与到期时间。
 2. **交付说明**：激活步骤、到期日、续费方式（见 [`templates/license-delivery.md`](templates/license-delivery.md)）。
 3. **指纹记录**：激活码的 SHA-256 前 16 位，仅用于对账与防重复发放；**不记录完整激活码**。
-4. **订单凭证**：爱发电订单号或 GitHub Issue 编号，作为人工核对依据。
+4. **订单凭证**：爱发电订单号（人工兜底时可用 GitHub Issue 编号），作为对账依据。
+
+**自动交付（默认路径）**：支付成功后，`stackpulse-afdian` 服务按 `out_trade_no` 幂等核验订单，
+调用签发脚本生成激活码并通过 Resend 发到买家在订单里填写的邮箱；Webhook 即时触发，兜底轮询每
+10 分钟一次。同一订单号只签发一次，激活码不会出现在公开渠道，运营方也不会在 Issue 里贴完整码。
+
+**人工兜底**：邮箱填错、金额不足 9 CNY 或通道异常时自动流程不会发码；按 §3 第 4 步开 Issue 提供
+订单号，由运营方核对后签发。
 
 签名密钥只存在于服务端 `/etc/pulsewatch/env`，不下发给客户、不写入仓库、不进入日志。
 自部署场景由运营方代为部署并保管该密钥，客户只持有激活码。
 
 ## 3. 购买流程（5 步）
 
-1. **选档**：在 <https://hook.kogasa.xyz> 定价卡确认月付（30 天）或年付（365 天）。
-2. **付款**：
-   - 爱发电商品页可用时：直接下单，备注里只写「PulseWatch Pro 月付/年付」，**不要写任何密钥或服务器密码**。
-   - 商品页暂不可用时：在 <https://github.com/stackpulse-lab/stackpulse-lab/issues> 开 Issue，标题 `[PulseWatch Pro] 预约 月付/年付`，等待运营方回复收款方式；未收到确认前请勿转账。
-3. **提交申请**：按 [`templates/license-request.md`](templates/license-request.md) 填写订单号、**接收激活码的邮箱**、托管/自部署、预计监控数量。邮箱必须与将来登录控制台的账户一致。
-4. **人工核验与签发**：运营方核对订单后，用 `issue_license.py` 签发激活码（§4），2 个工作日内通过原订单渠道或 Issue 私密附件交付。
-5. **激活与验收**：客户在控制台「Pro 激活」粘贴激活码，看到 `50` 个监控位即成功；再新建 1 个监控并 `curl` 一次 `/ping/<token>`，状态变为 `up` 即验收完成。
+1. **选档**：在 <https://hook.kogasa.xyz> 定价卡点「爱发电获取 Pro」，或直接打开商品页
+   <https://afdian.com/a/stackpulse-lab>，选择 `PulseWatch Pro` 的月付（30 天）或年付（365 天）方案。
+2. **付款并填写邮箱**：下单时在订单备注/邮箱字段填写**接收激活码的邮箱**（必须与将来登录控制台的
+   账户一致），备注只写「PulseWatch Pro 月付/年付」；**不要**写任何密钥、服务器密码或 Webhook 完整地址。
+3. **自动收码**：支付成功后服务端会向爱发电二次核验订单，再签发离线激活码并发邮件
+   （Webhook 即时；兜底轮询每 10 分钟一次）。请同时检查垃圾邮件目录。
+4. **人工兜底**：超过 10 分钟仍未收到（常见原因：邮箱填错、订单金额不足 9 CNY、邮件被拦截），
+   在 <https://github.com/stackpulse-lab/stackpulse-lab/issues> 开 Issue，标题
+   `[PulseWatch Pro] 未收到激活码`，只附订单号与下单邮箱，**不要在 Issue 里贴激活码或任何凭据**。
+   运营方核对后 2 个工作日内补发。
+5. **激活与验收**：客户在控制台「Pro 激活」粘贴激活码，看到 `50` 个监控位即成功；再新建 1 个监控并
+   `curl` 一次 `/ping/<token>`，状态变为 `up` 即验收完成。
 
 > 任何环节都不需要客户提供服务器密码、API Key、Webhook 完整地址或 `.env` 内容。
 > 如有人以本品牌名义索要这些信息，请直接拒绝并在 Issue 中举报。
@@ -120,7 +133,9 @@ python3 offers/pulsewatch-pro/issue_license.py \
 
 PulseWatch Pro is a hosted heartbeat monitor for cron/systemd jobs: **9.9 CNY/month or 49 CNY/year for 50 monitors** (free plan: 3). Each purchase yields an offline HMAC license key (`pw1.…`) bound to the buyer's email; the signing secret never leaves the operator's server and is never written to Git or logs.
 
-- Buy: Afdian product page once published; otherwise open an issue titled `[PulseWatch Pro]` and wait for payment instructions.
+- Buy: the live Afdian store <https://afdian.com/a/stackpulse-lab> (monthly ¥9.90 / yearly ¥49.00). Put your
+  license email in the order and the key is issued and emailed automatically (webhook-triggered, with a
+  10-minute polling fallback). If nothing arrives after 10 minutes, open an issue with just the order id.
 - Request: order id, license email, hosted/self-hosted, expected monitor count — **never** credentials, API keys or server passwords.
 - Deliver: operator issues and self-checks the key, records only its SHA-256 fingerprint, and sends it through the original order channel.
 - Activate: paste the key into the console; the quota changes to 50 and the database stores only its fingerprint.

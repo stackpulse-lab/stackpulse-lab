@@ -27,6 +27,8 @@ REQUIRED = [
 ]
 
 PRICING = ("9.9 CNY / 月", "49 CNY / 年", "50 个监控位", "免费 3 个")
+STORE = "https://afdian.com/a/stackpulse-lab"
+STALE_PURCHASE = ("商品页需管理员完成上架后生效", "商品页暂不可用", "once published")
 FAQ = ("到期后监控会被删除吗", "退款", "换邮箱", "自部署", "离线", "发票")
 SUSPICIOUS = [
     re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
@@ -54,10 +56,15 @@ def main() -> int:
     for needle in PRICING:
         if needle not in readme:
             errors.append(f"README.md missing pricing/quota statement: {needle}")
+    if STORE not in readme:
+        errors.append("README.md missing live Afdian store link")
+    for stale in STALE_PURCHASE:
+        if stale in readme:
+            errors.append(f"README.md still says the store is unavailable: {stale}")
     for needle in FAQ:
         if needle not in readme:
             errors.append(f"README.md missing FAQ topic: {needle}")
-    notes.append("README.md: pricing, quota and FAQ present")
+    notes.append("README.md: pricing, quota, FAQ and live purchase path present")
 
     template = (ROOT / "templates/license-delivery.md").read_text(encoding="utf-8")
     for match in REAL_KEY.finditer(template):

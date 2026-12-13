@@ -26,6 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "issue_license.py"
 PULSEWATCH = Path(os.environ.get("PULSEWATCH_DIR", "/opt/auto_biz/repos/pulsewatch")).resolve()
+STORE_URL = "https://afdian.com/a/stackpulse-lab"
 
 sys.path.insert(0, str(SCRIPT.parent))
 import issue_license  # noqa: E402
@@ -208,6 +209,27 @@ class DocsTests(unittest.TestCase):
         for match in re.finditer(r"pw1\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)", delivery):
             self.assertEqual(set(match.group(1)), {"x"})
             self.assertEqual(set(match.group(2)), {"x"})
+
+    def test_purchase_path_points_to_live_store(self):
+        """The store went live on 2026-12-06; the doc must not send buyers away."""
+        text = self._read("README.md")
+        self.assertIn(STORE_URL, text)
+        for stale in ("商品页需管理员完成上架后生效", "商品页暂不可用",
+                      "once published", "等待运营方回复收款方式"):
+            self.assertNotIn(stale, text)
+
+    def test_auto_delivery_is_documented(self):
+        text = self._read("README.md")
+        for needle in ("自动签发", "10 分钟", "订单号", "邮箱"):
+            self.assertIn(needle, text)
+        # 自动发码是付款主路径，人工兜底只能排在它后面
+        section = text.split("## 3. 购买流程", 1)[1].split("## 4.", 1)[0]
+        self.assertLess(section.index("自动收码"), section.index("人工兜底"))
+
+    def test_store_url_matches_console_linking(self):
+        ui = (PULSEWATCH / "pulsewatch" / "ui.py").read_text(encoding="utf-8")
+        self.assertIn(STORE_URL, ui)
+        self.assertIn(STORE_URL, self._read("README.md"))
 
 
 if __name__ == "__main__":
