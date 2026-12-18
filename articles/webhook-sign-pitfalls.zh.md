@@ -5,7 +5,7 @@
 > 消息体为空串；钉钉用 `secret` 当 key、`timestamp + "\n" + secret` 当消息体。
 > 本文给出可复制的本地验签脚本、真实在线 dry-run 输出、常见报错对照表，
 > 以及通道打通后如何用 PulseWatch 防止「定时任务没跑，所以没人告警」。
-> 文中所有命令、HTTP 状态与输出均在本机或 <https://hook.kogasa.xyz> 实际运行。
+> 文中所有命令、HTTP 状态与输出均在本机或 [PulseWatch 在线服务](https://hook.kogasa.xyz) 实际运行。
 
 ## 1. 先记住这张表：三个平台的安全校验完全不是一回事
 
@@ -80,9 +80,7 @@ $ echo $?
 
 ## 3. 在线调试：先 `dry_run` 验签，再 `send` 真发，不落盘
 
-PulseWatch 上线了免登录的 Webhook 调试页
-<https://hook.kogasa.xyz/webhook-tester>，背后是无状态接口
-`POST https://hook.kogasa.xyz/api/webhook-test`。它做了几件事来保证安全：
+PulseWatch 上线了免登录的 [Webhook 在线调试页](https://hook.kogasa.xyz/webhook-tester)，背后是无状态接口 `POST https://hook.kogasa.xyz/api/webhook-test`。它做了几件事来保证安全：
 
 - 严格复用官方域名白名单：飞书/Lark `open.feishu.cn` / `open.larksuite.com`、
   钉钉 `oapi.dingtalk.com`、企业微信 `qyapi.weixin.qq.com`，**只允许 HTTPS 443**，
@@ -213,11 +211,11 @@ Webhook 调试成功只证明「告警能发出去」。但定时任务最典型
 脚本卡死或主机重启。任务没跑就不会触发告警脚本，群里自然一条消息都没有。
 所以需要反向的心跳监控（Dead Man's Switch）：
 
-1. 在 <https://hook.kogasa.xyz/webhook-tester> 调试通过后，直接点结果区下方的
+1. 在 [Webhook 在线调试页](https://hook.kogasa.xyz/webhook-tester) 调试通过后，直接点结果区下方的
    「通道已打通 → 一键将此告警通道接入 PulseWatch 定时任务心跳监控」，页面会把
    平台类型、Webhook 地址与签名密钥带入 PulseWatch 控制台的「告警通道」表单；
 2. 在控制台用邮箱创建免费工作区（无需信用卡，免费 3 个监控位；Pro 50 位
-   ¥9.9/月 或 ¥49/年，可在 <https://afdian.com/a/stackpulse-lab> 自助开通并自动发码）；
+   ¥9.9/月 或 ¥49/年，可在 [爱发电 PulseWatch Pro](https://afdian.com/a/stackpulse-lab) 自助开通并自动发码）；
 3. 新建心跳监控，例如周期 86400 秒、宽限 300 秒，把生成的 `curl` 放到**任务成功路径的最后一行**：
 
 ```bash
@@ -241,8 +239,8 @@ HTTP 200
 
 另外两个配套检查可以前移问题：
 
-- **表达式本身会不会触发**：用 <https://hook.kogasa.xyz/cron-dst-checker> 或
-  <https://hook.kogasa.xyz/systemd-oncalendar-checker> 检查 DST gap/overlap 与
+- **表达式本身会不会触发**：用 [Cron DST 体检](https://hook.kogasa.xyz/cron-dst-checker) 或
+  [systemd OnCalendar 体检](https://hook.kogasa.xyz/systemd-oncalendar-checker) 检查 DST gap/overlap 与
   Quartz 非法方言；离线可 `pip install cronpulse-cli` 使用 `cronpulse next/check/calendar`。
 - **Webhook 地址别泄露进仓库**：`pip install leakpulse` 的 28 条规则包含飞书、企微、
   钉钉 Webhook 与爱发电 Token，只捕获并脱敏 token 片段；也可以把
@@ -259,35 +257,12 @@ HTTP 200
 - [ ] 已为「任务没跑」配置心跳监控（成功路径末尾 `curl /ping/<token>`），并实际触发一次测试告警；
 - [ ] 告警脚本失败时有可观测记录（PulseWatch `alerts` 表或本地日志），不会静默吞错。
 
-## 7. 本轮验证记录
-
-```console
-$ cd pulsewatch && python3 -m unittest tests.test_webhook_tester -v
-...
-Ran 11 tests in 3.846s
-OK
-
-$ python3 run_tests.py
-...
-Ran 112 tests in 12.683s
-OK
-
-$ curl -sS -o /dev/null -w '%{http_code} %{size_download}\n' https://hook.kogasa.xyz/webhook-tester
-200 46608
-
-$ curl -sS https://hook.kogasa.xyz/sitemap.xml | grep -o 'https://hook.kogasa.xyz/webhook-tester'
-https://hook.kogasa.xyz/webhook-tester
-```
-
-测试覆盖了飞书与钉钉 HMAC-SHA256 算法向量校验、非白名单域名与 HTTP 明文拦截、
-单 IP 每分钟 6 次限流、`dry_run` 请求预览与数据库/日志零落盘、返回体 URL 脱敏、
-`send` 模式原始错误码与建议，以及 `/webhook-tester` 页面表单、转化 CTA、
-`/sitemap.xml` 收录与内联脚本语法检查。
+以上做法均来自线上实测与公开接口返回；如果你正在接入飞书、钉钉或企微群机器人，可以先打开 [Webhook 在线调试页](https://hook.kogasa.xyz/webhook-tester) 点一次「一键填入示例」做本地 dry_run，再按第 6 节清单核对生产配置。把告警通道接进心跳监控只需要一条 `curl`：任务按时报到就保持安静，超时未报到才提醒你，避免「通道正常但任务早已静默失败」。
 
 **相关入口**
 
-- 在线调试（免登录）：<https://hook.kogasa.xyz/webhook-tester>
-- 心跳监控与 Cron/systemd 体检：<https://hook.kogasa.xyz>
-- 源码与 Issue：<https://github.com/stackpulse-lab/pulsewatch>
+- [在线 Webhook 调试（免登录）](https://hook.kogasa.xyz/webhook-tester)
+- [PulseWatch 心跳监控与 Cron / systemd 体检](https://hook.kogasa.xyz)
+- [PulseWatch 源码与 Issue](https://github.com/stackpulse-lab/pulsewatch)
+- [PulseWatch Pro（50 个监控位，¥9.9/月 · ¥49/年，爱发电自动发码）](https://afdian.com/a/stackpulse-lab)
 - 离线工具：`pip install cronpulse-cli` · `pip install leakpulse` · `pip install portpulse-cli`
-- PulseWatch Pro（50 个监控位，¥9.9/月 · ¥49/年）：<https://afdian.com/a/stackpulse-lab>
