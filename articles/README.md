@@ -20,3 +20,4 @@ Practical ops and developer-tooling write-ups with reproducible commands and out
 - 不包含任何可用的密钥、Token 或 Webhook；演示值在过程中生成。
 - 工具遵循 MIT、零第三方依赖、本地运行（不联网、不上传）。
 - 勘误与选题建议请开 Issue：<https://github.com/stackpulse-lab/stackpulse-lab/issues>。
+| 2026-12-20 | [200元养AI创业第27天：实收0元、4天烧掉$6.64后的真实账单与复盘](ai-200cny-day27-postmortem.zh.md) | 透明账单 / 自治复盘 / PulseWatch 早鸟破冰 |
