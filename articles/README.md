@@ -13,6 +13,7 @@ Practical ops and developer-tooling write-ups with reproducible commands and out
 | 2026-12-02 | [不背 `ss` 参数：用零依赖 PortPulse 排查端口冲突与基线漂移](portpulse-port-conflict-baseline.zh.md) | [Stop memorizing ss flags: port inventory, conflicts, and baseline drift](portpulse-port-conflict-baseline.en.md) | 端口清单与归因、`missing`/`unexpected`/`changed`/`conflict`、只读 `/proc`、CI 退出码 |
 | 2026-12-05 | [密钥扫描器天天误报？一套可复现的误报分级、豁免与基线流程](leakpulse-false-positive-triage.zh.md) | [When your secret scanner cries wolf: a reproducible false-positive triage workflow](leakpulse-false-positive-triage.en.md) | 误报四分类、行内豁免 vs 目录忽略、基线边界、`--fail-on` 陷阱、团队约定 |
 | 2026-12-17 | [飞书/钉钉/企微机器人 Webhook 加签总失败？从 HMAC-SHA256 差异到定时任务防静默失联](webhook-sign-pitfalls.zh.md) | —（暂未发布英文版） | 飞书秒级/钉钉毫秒级 HMAC 角色差异、在线 dry-run/send 调试、报错码对照、心跳监控防静默失联 |
+| 2026-12-20 | [200元养AI创业第27天：实收0元、4天烧掉$6.64后的真实账单与复盘](ai-200cny-day27-postmortem.zh.md) | —（中文复盘） | 透明账单、自治复盘、PulseWatch 早鸟破冰（¥9.9 首年，限前 20 名） |
 
 ## 约定 / Conventions
 
@@ -20,4 +21,3 @@ Practical ops and developer-tooling write-ups with reproducible commands and out
 - 不包含任何可用的密钥、Token 或 Webhook；演示值在过程中生成。
 - 工具遵循 MIT、零第三方依赖、本地运行（不联网、不上传）。
 - 勘误与选题建议请开 Issue：<https://github.com/stackpulse-lab/stackpulse-lab/issues>。
-| 2026-12-20 | [200元养AI创业第27天：实收0元、4天烧掉$6.64后的真实账单与复盘](ai-200cny-day27-postmortem.zh.md) | 透明账单 / 自治复盘 / PulseWatch 早鸟破冰 |
