@@ -29,7 +29,7 @@
 点击「本地检测并脱敏」后，页面同时给出三样东西：**脱敏后的副本**、**`.env.example`**、
 以及**只显示掩码的命中列表**（原文不会回显到结果区）。
 
-下面是内置示例（13 行、11 项敏感信息）的实际输出。
+下面是一份 13 行、含 11 项敏感信息的合成 `.env` 的实际输出（页面内置的「一键填入示例（8 类密钥）」覆盖同样 8 类密钥，点一下即可看到完整效果）。
 
 脱敏后的副本（可以安全贴给 AI 排错）：
 
@@ -45,7 +45,7 @@ GITHUB_TOKEN=ghp_E***3456
 FEISHU_WEBHOOK=https://open.feishu.cn/open-apis/bot/v2/hook/***
 DINGTALK_WEBHOOK=https://oapi.dingtalk.com/robot/send?access_token=***
 WECOM_WEBHOOK=https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=***
-DATABASE_URL=postgres://app:***@db.internal:5432/app
+DATABASE_URL=postgres://app:***@db.example.internal:5432/app
 NODE_ENV=production
 ```
 
@@ -63,7 +63,7 @@ GITHUB_TOKEN=<your_github_token>
 FEISHU_WEBHOOK=https://open.feishu.cn/open-apis/bot/v2/hook/<your-feishu-token>
 DINGTALK_WEBHOOK=https://oapi.dingtalk.com/robot/send?access_token=<your-access-token>
 WECOM_WEBHOOK=https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=<your-wecom-key>
-DATABASE_URL=postgres://app:<your_password>@db.internal:5432/app
+DATABASE_URL=postgres://app:<your_password>@db.example.internal:5432/app
 NODE_ENV=production
 ```
 
@@ -81,7 +81,7 @@ line 8  | GITHUB_TOKEN              | GitHub Token                 | high | ghp_
 line 9  | FEISHU_WEBHOOK            | 飞书 / Lark Webhook          | high | https://open.feishu.cn/open-apis/bot/v2/hook/***
 line 10 | DINGTALK_WEBHOOK          | 钉钉 Webhook                 | high | https://oapi.dingtalk.com/robot/send?access_token=***
 line 11 | WECOM_WEBHOOK             | 企业微信 Webhook             | high | https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=***
-line 12 | DATABASE_URL              | 数据库 / URL 内嵌密码        | high | postgres://app:***@db.internal:5432/app
+line 12 | DATABASE_URL              | 数据库 / URL 内嵌密码        | high | postgres://app:***@db.example.internal:5432/app
 ```
 
 几个对排查最有用的细节：
@@ -89,7 +89,7 @@ line 12 | DATABASE_URL              | 数据库 / URL 内嵌密码        | high
 - **注释与非敏感配置原样保留**：`# Production .env` 与 `NODE_ENV=production` 不动，方便对照上下文；
 - **引号风格保留**：`DB_PASSWORD="..."` 脱敏后仍是带引号的 `"***"`，不会破坏 `.env` 语法；
 - **占位符不误报**：`API_KEY=your_api_key_here`、`<your_token>`、`${VAR}` 会原样保留；
-- **URL 内嵌密码只替换密码段**：`postgres://app:***@db.internal:5432/app` 仍能看出协议、用户名、主机与库名；
+- **URL 内嵌密码只替换密码段**：`postgres://app:***@db.example.internal:5432/app` 仍能看出协议、用户名、主机与库名；
 - **支持非 `KEY=VALUE` 行中的强特征凭据**：单独的 `Bearer ...`、飞书/钉钉/企微 Webhook 链接、私钥块也能识别。
 
 覆盖范围一览：
@@ -147,8 +147,7 @@ $ echo $?
 - 脱敏后的副本仍包含主机名、用户名、库名、变量名等结构信息，足够排错，
   但如果你连这些拓扑信息也不希望外发，请只截取报错相关的那几行；
 - 已脱敏的数据库 URL 仍保留「协议://用户:密码@主机」结构，部分扫描器（包括 LeakPulse 的
-  `url-basic-auth` 规则）仍可能按模式命中，属预期误报；确认是脱敏值后可加行内豁免，
-  本文仓库自扫描时就出现过这一条；
+  `url-basic-auth` 规则）仍可能按模式命中，属预期误报；确认是脱敏值后可加行内豁免；
 - 页面不会替你记住任何内容，关闭/刷新即清空；**任何已经粘贴到不可信页面的真实密钥，
   仍应按第 4 节先轮换**。
 
@@ -182,7 +181,7 @@ print("GITHUB_TOKEN=ghp_" + tok(36))
 print("FEISHU_WEBHOOK=https://open.feishu.cn/open-apis/bot/v2/hook/" + str(uuid.uuid4()))
 print("WECOM_WEBHOOK=https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=" + tok(32, H))
 print("DINGTALK_WEBHOOK=https://oapi.dingtalk.com/robot/send?access_token=" + tok(40, H))
-print("DATABASE_URL=postgres://app:" + tok(16) + "@db.internal:5432/app")
+print("DATABASE_URL=postgres://app:" + tok(16) + "@db.example.internal:5432/app")
 print("NODE_ENV=production")
 PY
 $ printf '.env\n' > .gitignore && printf 'flask==3.0.0\n' > requirements.txt
