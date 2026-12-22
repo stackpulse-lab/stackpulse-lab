@@ -49,6 +49,7 @@
 | 2026-12-02 | [不背 `ss` 参数：用零依赖 PortPulse 排查端口冲突与基线漂移](articles/portpulse-port-conflict-baseline.zh.md) | 端口清单与归因、`missing`/`unexpected`/`changed`/`conflict`、只读 `/proc`、CI 退出码 |
 | 2026-12-05 | [密钥扫描器天天误报？一套可复现的误报分级、豁免与基线流程](articles/leakpulse-false-positive-triage.zh.md) | 误报四分类、行内豁免 vs 目录忽略、基线边界、`--fail-on` 陷阱、团队约定 |
 | 2026-12-17 | [飞书/钉钉/企微机器人 Webhook 加签总失败？从 HMAC-SHA256 差异到定时任务防静默失联](articles/webhook-sign-pitfalls.zh.md) | 飞书/钉钉 HMAC 角色差异、在线 dry-run/send 调试、报错码对照、心跳监控防静默失联 |
+| 2026-12-22 | [把 .env 贴给 AI 排错之前：3 秒本地脱敏与防止密钥进入 Git 的完整流程](articles/env-sanitizer-ai-git.zh.md) | 纯浏览器零上传 `.env` 脱敏与 `.env.example`、LeakPulse pre-commit/CI 门禁、历史泄露处置与心跳监控 |
 
 更多见 [`articles/`](articles/)，已有英文版本的文章在文内互链。
 
