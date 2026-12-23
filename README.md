@@ -4,7 +4,7 @@
 > Small, sharp, dependency-free tools for developers and operators.
 
 [![GitHub](https://img.shields.io/badge/GitHub-stackpulse--lab-181717?logo=github)](https://github.com/stackpulse-lab)
-[![License](https://img.shields.io/badge/license-MIT-2ea44f)](https://github.com/stackpulse-lab/leakpulse/blob/main/LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
 [![Made with Python](https://img.shields.io/badge/python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 
 ---
@@ -32,6 +32,7 @@
 | **[CronPulse](https://github.com/stackpulse-lab/cronpulse)** | Cron/systemd 定时体检：表达式解释、DST 边界检测、Quartz 方言拦截、crontab/systemd 清单漂移检查；[GitHub Marketplace Action](https://github.com/marketplace/actions/cronpulse-schedule-guard) | ✅ `v0.6.2` |
 | **[PortPulse](https://github.com/stackpulse-lab/portpulse)** | 零依赖端口对账器：监听端口清单与进程归因，`baseline` + `check` 检出 `missing`/`unexpected`/`changed`/`conflict`，退出码 0/2/4 可进 CI；部署后端口门禁复合 Action（`uses: stackpulse-lab/portpulse@v0.2.1`）；只读 `/proc`；[GitHub Marketplace Action](https://github.com/marketplace/actions/portpulse-port-gate) | ✅ `v0.2.1` |
 | **[PulseWatch](https://github.com/stackpulse-lab/pulsewatch)** | 零依赖定时任务心跳监控（Dead Man's Switch）+ 免费在线 Cron/systemd DST 体检：[hook.kogasa.xyz](https://hook.kogasa.xyz) | ✅ `v0.2.2` (在线) |
+| **[Guardrails Kit](guardrails-kit/README.md)** | 无人值守 AI Agent 的确定性物理护栏脚手架：非 LLM 余额看门狗 + 单日硬熔断与进程组 `SIGKILL`、`SO_PEERCRED` 白名单 Unix Socket 特权代理、PulseWatch 外部死亡开关、systemd 最小权限模板（零依赖、MIT） | 🧪 `guardrails-kit`（42 测试） |
 | **LogPulse** | JSON/文本日志的流式过滤、字段提取与慢请求归因 | 🧪 规划中 |
 
 > 规划中的项目会按周迭代发布；只把真正跑通、有测试的东西标成「已发布」。
@@ -113,6 +114,7 @@ Small, sharp utilities for the fiddly parts of daily development and operations:
 | **[CronPulse](https://github.com/stackpulse-lab/cronpulse)** | Cron & systemd schedule guard: explain expressions, DST gap/overlap detection, crontab & systemd timer drift checks; [GitHub Marketplace Action](https://github.com/marketplace/actions/cronpulse-schedule-guard) | ✅ `v0.6.2` |
 | **[PortPulse](https://github.com/stackpulse-lab/portpulse)** | Dependency-free port reconciler: listener inventory and process attribution, `baseline` + `check` for `missing`/`unexpected`/`changed`/`conflict`, exit codes 0/2/4 for CI; post-deploy port-gate composite Action (`uses: stackpulse-lab/portpulse@v0.2.1`); read-only `/proc`; [GitHub Marketplace Action](https://github.com/marketplace/actions/portpulse-port-gate) | ✅ `v0.2.1` |
 | **[PulseWatch](https://github.com/stackpulse-lab/pulsewatch)** | Zero-dependency cron/systemd heartbeat monitor + free online DST checker: [hook.kogasa.xyz](https://hook.kogasa.xyz) | ✅ `v0.2.2` (Live) |
+| **[Guardrails Kit](guardrails-kit/README.md)** | Deterministic guardrails for unattended AI agents: non-LLM balance watchdog with daily circuit breaker + process-group `SIGKILL`, `SO_PEERCRED` allowlisted Unix-socket privilege broker, PulseWatch external dead-man's-switch pinger and least-privilege systemd templates (dependency-free, MIT) | 🧪 `guardrails-kit` (42 tests) |
 | **LogPulse** | Streaming filter, field extraction and slow-request attribution for JSON/text logs | 🧪 Planned |
 
 > Planned projects ship weekly. Nothing is marked “released” until it runs and has tests.

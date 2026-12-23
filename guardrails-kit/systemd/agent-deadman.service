@@ -1,0 +1,39 @@
+[Unit]
+Description=Guardrails Kit external PulseWatch dead-man's-switch ping
+Documentation=https://github.com/stackpulse-lab/stackpulse-lab/tree/main/guardrails-kit
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/usr/local/bin/pulsewatch_deadman.py
+
+[Service]
+Type=oneshot
+User=agent
+Group=agent
+# /etc/agent-watchdog/ping.env is 0600 and contains only:
+# PULSEWATCH_PING_URL=https://hook.kogasa.xyz/ping/<monitor-token>
+EnvironmentFile=/etc/agent-watchdog/ping.env
+ExecStart=/usr/bin/python3 /usr/local/bin/pulsewatch_deadman.py \
+    --state-file /var/lib/agent-watchdog/state.json \
+    --max-age 300 \
+    --timeout 5
+# Exit 4 means the watchdog heartbeat is stale and the ping was intentionally
+# skipped; that is the signal PulseWatch is supposed to notice. Do not retry.
+SuccessExitStatus=0 4
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadOnlyPaths=/var/lib/agent-watchdog
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+MemoryMax=64M
+CPUQuota=10%
+TasksMax=16
