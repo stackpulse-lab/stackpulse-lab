@@ -51,6 +51,7 @@
 | 2026-12-05 | [密钥扫描器天天误报？一套可复现的误报分级、豁免与基线流程](articles/leakpulse-false-positive-triage.zh.md) | 误报四分类、行内豁免 vs 目录忽略、基线边界、`--fail-on` 陷阱、团队约定 |
 | 2026-12-17 | [飞书/钉钉/企微机器人 Webhook 加签总失败？从 HMAC-SHA256 差异到定时任务防静默失联](articles/webhook-sign-pitfalls.zh.md) | 飞书/钉钉 HMAC 角色差异、在线 dry-run/send 调试、报错码对照、心跳监控防静默失联 |
 | 2026-12-22 | [把 .env 贴给 AI 排错之前：3 秒本地脱敏与防止密钥进入 Git 的完整流程](articles/env-sanitizer-ai-git.zh.md) | 纯浏览器零上传 `.env` 脱敏与 `.env.example`、LeakPulse pre-commit/CI 门禁、历史泄露处置与心跳监控 |
+| 2026-12-25 | [别在 Prompt 里写「不要超预算」：给无人值守 AI Agent 装三道非 LLM 物理护栏](articles/ai-agent-guardrails-kit.zh.md) | 余额看门狗 + 单日硬熔断 + 进程组 `SIGKILL`、`SO_PEERCRED` 白名单 Unix Socket 代理、PulseWatch 外部死亡开关、systemd 最小权限模板 |
 
 更多见 [`articles/`](articles/)，已有英文版本的文章在文内互链。
 
