@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "project": "example-agent",
+  "phase": "IDLE",
+  "updated_at": "2026-01-01T00:00:00+08:00",
+  "daily": {
+    "date": "2026-01-01",
+    "rounds": 0,
+    "no_progress_rounds": 0,
+    "steps_in_round": 0
+  },
+  "budget": {
+    "daily_cap_cny": 2.0,
+    "warn_ratio": 0.8
+  },
+  "last_round": {
+    "goal": "",
+    "status": "none",
+    "evidence": "",
+    "artifacts": [],
+    "handoff_ts": ""
+  },
+  "circuit": {
+    "reason": "",
+    "opened_at": ""
+  }
+}

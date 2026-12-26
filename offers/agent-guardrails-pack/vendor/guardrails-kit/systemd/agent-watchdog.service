@@ -1,0 +1,49 @@
+[Unit]
+Description=Guardrails Kit non-LLM budget watchdog supervising the agent process
+Documentation=https://github.com/stackpulse-lab/stackpulse-lab/tree/main/guardrails-kit
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/usr/local/bin/budget_watchdog.py
+
+[Service]
+Type=simple
+# Unprivileged account; the watchdog only reads one balance endpoint and
+# signals its own child process group.
+User=agent
+Group=agent
+# Keep the API key in a 0600 EnvironmentFile, never in this unit file.
+EnvironmentFile=/etc/agent-watchdog/watchdog.env
+ExecStart=/usr/bin/python3 /usr/local/bin/budget_watchdog.py supervise \
+    --state-file /var/lib/agent-watchdog/state.json \
+    --cap-cny 2.0 \
+    --interval 60 \
+    --provider deepseek \
+    -- /usr/local/bin/agent-runner
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=15
+# --- minimal privilege -----------------------------------------------------
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/agent-watchdog
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+# --- resource guardrails ---------------------------------------------------
+MemoryMax=256M
+MemoryHigh=192M
+CPUQuota=20%
+TasksMax=64
+TimeoutStartSec=30
+
+[Install]
+WantedBy=multi-user.target

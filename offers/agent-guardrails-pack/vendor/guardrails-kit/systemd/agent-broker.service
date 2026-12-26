@@ -1,0 +1,39 @@
+[Unit]
+Description=Guardrails Kit allowlisted privileged-action broker (Unix socket)
+Documentation=https://github.com/stackpulse-lab/stackpulse-lab/tree/main/guardrails-kit
+After=local-fs.target
+ConditionPathExists=/usr/local/bin/socket_broker_template.py
+
+[Service]
+Type=simple
+# Runs as root only because allowlisted privileged actions need it.
+# Replace 1001 with the unprivileged agent UID and "agent" with its group.
+ExecStart=/usr/bin/python3 /usr/local/bin/socket_broker_template.py serve \
+    --socket /run/agent-broker/broker.sock \
+    --allow-uid 1001 \
+    --allow-root /var/lib/agent \
+    --group agent
+RuntimeDirectory=agent-broker
+RuntimeDirectoryMode=0750
+UMask=0007
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+MemoryMax=128M
+CPUQuota=10%
+TasksMax=16
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

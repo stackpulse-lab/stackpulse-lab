@@ -1,0 +1,13 @@
+[Unit]
+Description=Run the Guardrails Kit dead-man's-switch ping every 2 minutes
+Documentation=https://github.com/stackpulse-lab/stackpulse-lab/tree/main/offers/agent-guardrails-pack
+
+[Timer]
+OnBootSec=90s
+OnUnitActiveSec=120s
+AccuracySec=10s
+RandomizedDelaySec=10s
+Unit=agent-deadman.service
+
+[Install]
+WantedBy=timers.target

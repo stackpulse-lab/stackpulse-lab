@@ -1,0 +1,48 @@
+[Unit]
+Description=Guardrails Kit non-LLM budget watchdog supervising the agent process
+Documentation=https://github.com/stackpulse-lab/stackpulse-lab/tree/main/offers/agent-guardrails-pack
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=__LIB_DIR__/setup/run-watchdog.py
+
+[Service]
+Type=simple
+# Unprivileged account; the watchdog only reads one balance endpoint and
+# signals its own child process group.
+User=__USER__
+Group=__GROUP__
+# Keep the API key in a 0600 EnvironmentFile, never in this unit file.
+EnvironmentFile=__ETC_DIR__/watchdog.env
+ExecStart=/usr/bin/python3 __LIB_DIR__/setup/run-watchdog.py \
+    --state-file __DATA_DIR__/state.json \
+    --alert-env-file __ETC_DIR__/alerts.env \
+    -- --cap-cny __CAP_CNY__ --interval __INTERVAL__ --provider deepseek -- __AGENT_CMD__
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=15
+# --- minimal privilege -----------------------------------------------------
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=__DATA_DIR__
+ReadOnlyPaths=__ETC_DIR__
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+# --- resource guardrails ---------------------------------------------------
+MemoryMax=256M
+MemoryHigh=192M
+CPUQuota=20%
+TasksMax=64
+TimeoutStartSec=30
+
+[Install]
+WantedBy=multi-user.target

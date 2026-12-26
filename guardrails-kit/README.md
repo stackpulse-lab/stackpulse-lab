@@ -14,6 +14,44 @@ Prompt 里写「不要超预算」不是护栏。真正的护栏是在模型之�
 
 ---
 
+## 🔥 ¥9.9 早鸟买断制实战部署包（永久归己 · 免费附赠 PulseWatch Pro 激活码）
+
+> 开源脚手架只是零件；**买断制实战包**把 32 天仅耗 ¥14.40（日均 ¥0.45）的无人值守方法论 + 国内 2C2G 一键部署 + 飞书/钉钉/企微熔断卡片 + `HARNESS_TEMPLATE/` 打包成可直接落地的 zip。
+> 早鸟价 **¥9.9 买断**，另**免费附赠原价 ¥49/年 PulseWatch Pro 激活码**（50 个心跳监控位，自动发码，限前 20 名）。购买入口：[爱发电 · StackPulse Lab](https://afdian.com/a/stackpulse-lab)（选 ¥9.9 档并备注「Guardrails 实战包」与接收邮箱）。
+
+**完整目录树（`offers/agent-guardrails-pack/`，100% 脱敏、零依赖、可离线自检）**
+
+```text
+agent-guardrails-pack/
+├── README.md                              交付清单、¥9.9 买断与验收步骤
+├── LICENSE / PACK_MANIFEST.json           MIT + 版本与必需文件清单
+├── build_pack_zip.py / selftest.py        打出可上传爱发电的干净 zip + 零密钥/零个人路径自检
+├── manual/
+│   ├── playbook-0.45-cny-agent.zh.md      《日均 ¥0.45 无人值守 AI Agent 省算力状态机与防空转实战手册》10 章
+│   └── preview-1page.zh.md                👉 1 页公开试读预览
+├── setup/
+│   ├── install-agent-guardrails.sh        Ubuntu/Debian/Rocky 一键部署（--dry-run / --destdir 可预演）
+│   ├── run-watchdog.py                    看门狗退出码 3/2 后自动渲染并发送告警卡片
+│   └── templates/                         agent-watchdog / deadman / broker 最小权限单元 + 2 分钟 timer
+├── alerts/
+│   ├── notify_circuit.py                  熔断卡片渲染 + 官方域名白名单 + Webhook 全程掩码
+│   └── templates/                         飞书卡片 / 钉钉 markdown / 企业微信 markdown
+├── HARNESS_TEMPLATE/
+│   ├── STATE.json / HANDOFF.md            五状态计数 + 每轮 6 小节交接模板
+│   ├── PROMPT_TEMPLATE.md / CHECKLIST.md  L0–L3 上下文分层裁剪 + 防空转/防幻觉检查表
+│   ├── config/caps.json                   2 元/日、24 轮/日、30 步/轮、连续 2 轮无进展
+│   └── scripts/pulse_gate.py              双熔断闸门：退出码 0 允许 / 2 配置 / 3 余额 / 4 频率 / 5 交接
+├── vendor/guardrails-kit/                 budget_watchdog / socket_broker / pulsewatch_deadman（与开源版逐字节一致）
+└── tests/test_pack.py                     0 网络单测：打包确定性、告警白名单、安装预演、闸门退出码
+```
+
+- **[1 页手册公开试读预览](../offers/agent-guardrails-pack/manual/preview-1page.zh.md)**（先看再决定：真实账本、五状态机、双熔断退出码、7 天落地清单）
+- **[实战包完整说明与验收步骤](../offers/agent-guardrails-pack/README.md)**（含 `selftest.py` / `build_pack_zip.py` / 零泄露边界）
+
+---
+
+---
+
 ## 1. 三个组件
 
 | 文件 | 解决的问题 | 关键约束 |
