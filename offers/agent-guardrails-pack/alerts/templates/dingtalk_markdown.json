@@ -1,7 +1,0 @@
-{
-  "msgtype": "markdown",
-  "markdown": {
-    "title": "{{title}}",
-    "text": "{{markdown}}"
-  }
-}

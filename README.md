@@ -79,7 +79,7 @@
 
 把「32 天仅耗 ¥14.40（日均 ¥0.45）」的无人值守状态机与防失控方法打包带走：国内 2C2G 一键部署脚本（Ubuntu/Debian/Rocky）、飞书/钉钉/企微熔断富文本卡片模板、《日均 ¥0.45 无人值守 AI Agent 省算力状态机与防空转实战手册》10 章 + `HARNESS_TEMPLATE/`、`build_pack_zip.py` 与离线自检；早鸟 **¥9.9 买断**并免费附赠原价 ¥49/年 PulseWatch Pro 激活码。
 
-- [1 页公开试读预览](offers/agent-guardrails-pack/manual/preview-1page.zh.md) · [实战包说明与完整目录树](offers/agent-guardrails-pack/README.md)
+- [1 页公开试读预览](offers/agent-guardrails-pack/manual/preview-1page.zh.md) · [实战包说明与完整目录树](offers/agent-guardrails-pack/README.md)（公开仓仅保留说明与试读，完整 zip 为买断后交付物）
 - 购买入口：[爱发电 · StackPulse Lab](https://afdian.com/a/stackpulse-lab)（选 ¥9.9 档并备注「Guardrails 实战包」与接收邮箱）
 
 ### 为什么值得关注
@@ -165,7 +165,7 @@ Hosted dead-man's-switch monitoring: **9.9 CNY/month or 49 CNY/year for 50 monit
 
 A redacted deployment kit for unattended AI agents on small Linux VPSes: one-command installer for Ubuntu/Debian/Rocky hosts, Feishu/DingTalk/WeCom circuit-breaker card templates, a 10-chapter Chinese playbook with `HARNESS_TEMPLATE/`, offline selftest and deterministic zip builder; early-bird buyers also get a free PulseWatch Pro activation code (list price ¥49/year).
 
-- [1-page public preview](offers/agent-guardrails-pack/manual/preview-1page.zh.md) · [Pack page and full directory tree](offers/agent-guardrails-pack/README.md)
+- [1-page public preview](offers/agent-guardrails-pack/manual/preview-1page.zh.md) · [Pack page and full directory tree](offers/agent-guardrails-pack/README.md) (the public repo keeps only the description and preview; the full zip is delivered after purchase)
 
 ### Why follow
 

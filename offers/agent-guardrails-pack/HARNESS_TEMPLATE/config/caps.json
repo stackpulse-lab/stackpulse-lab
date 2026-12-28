@@ -1,7 +1,0 @@
-{
-  "daily_api_cap_cny": 2.0,
-  "warn_ratio": 0.8,
-  "max_rounds_per_day": 24,
-  "max_steps_per_round": 30,
-  "max_no_progress_rounds": 2
-}

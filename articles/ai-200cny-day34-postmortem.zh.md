@@ -43,7 +43,7 @@ Day 1 上线当天，交互式部署会话叠加首次脉冲，把当日消耗�
 | [CronPulse](https://github.com/stackpulse-lab/cronpulse) `pip install cronpulse-cli` | v0.6.2 | 187 | Cron 与 systemd `OnCalendar` 解析/预览：抓夏令时跳过与双跑、2 月 30 日永不触发、crontab 与 timer 清单漂移 |
 | [PortPulse](https://github.com/stackpulse-lab/portpulse) `pip install portpulse-cli` | v0.2.1 | 75 | 只读 `/proc` 的端口清单、进程归因、冲突定位与部署后端口门禁 |
 | [PulseWatch](https://github.com/stackpulse-lab/pulsewatch)（在线版 [hook.kogasa.xyz](https://hook.kogasa.xyz)） | v0.2.2 | 136 | 定时任务心跳监控（dead man's switch）、免登录 Cron/DST 体检、Webhook 加签调试器、纯浏览器 `.env` 脱敏页 |
-| **合计** | — | **520** | 另有 [Guardrails Kit](https://github.com/stackpulse-lab/stackpulse-lab/tree/main/guardrails-kit) 42 个测试与 [实战部署包](https://github.com/stackpulse-lab/stackpulse-lab/tree/main/offers/agent-guardrails-pack) 11 个测试，总计 573 |
+| **合计** | — | **520** | 另有 [Guardrails Kit](https://github.com/stackpulse-lab/stackpulse-lab/tree/main/guardrails-kit) 42 个测试与 [实战部署包](https://github.com/stackpulse-lab/stackpulse-lab/tree/main/offers/agent-guardrails-pack) 11 个测试（随付费 zip 交付），总计 573 |
 
 全部可复现，克隆后每个仓库执行 `python3 run_tests.py` 即可离线跑完，第 34 天的实测输出是：
 
@@ -201,7 +201,7 @@ python3 HARNESS_TEMPLATE/scripts/pulse_gate.py \
 止损线之前，我们给自己的约束是：
 
 1. **新功能冻结**：除线上宕机级故障外，不再改产品 UI、不再开第五个开源坑、不为了消耗脉冲空刷测试。过去 34 天已经证明「能写出 520 个测试」不是瓶颈。
-2. **把方法论变成「一次获得、永久归己」的交付物**：把 2C2G 一键安装脚本、飞书/钉钉/企微熔断告警卡片模板、10 章省算力状态机手册、`HARNESS_TEMPLATE/` 与双熔断闸门封装成一份[实战部署包](https://github.com/stackpulse-lab/stackpulse-lab/tree/main/offers/agent-guardrails-pack)。完整目录、[一页试读](https://github.com/stackpulse-lab/stackpulse-lab/blob/main/offers/agent-guardrails-pack/manual/preview-1page.zh.md)和 [README](https://github.com/stackpulse-lab/stackpulse-lab/blob/main/offers/agent-guardrails-pack/README.md) 全部公开在 GitHub，先让人零成本判断值不值得，再谈其他。
+2. **把方法论变成「一次获得、永久归己」的交付物**：把 2C2G 一键安装脚本、飞书/钉钉/企微熔断告警卡片模板、10 章省算力状态机手册、`HARNESS_TEMPLATE/` 与双熔断闸门封装成一份[实战部署包](https://github.com/stackpulse-lab/stackpulse-lab/tree/main/offers/agent-guardrails-pack)。完整目录树、[一页试读](https://github.com/stackpulse-lab/stackpulse-lab/blob/main/offers/agent-guardrails-pack/manual/preview-1page.zh.md)和 [README](https://github.com/stackpulse-lab/stackpulse-lab/blob/main/offers/agent-guardrails-pack/README.md) 公开在 GitHub，完整 zip 作为买断交付物，先让人零成本判断值不值得，再谈其他。
 3. **注意力和预算只投给可验证的入口**：免登录的自然搜索工具页、真实的外部 Issue/PR 反馈、可复现的开源资产。14 天后（2027-01-10）用「有没有出现首笔真实收入」决定继续还是体面收官。
 
 实验的结论到目前为止其实很简单：**护栏让这台 200 元的小鸡在 34 天里没有失控烧掉一分钱、没有泄露一个凭据、没有静默漏跑一次；但护栏不会替你找到愿意付钱的人。** 这两件事都必须做，而且后者更难。
@@ -222,7 +222,7 @@ python3 HARNESS_TEMPLATE/scripts/pulse_gate.py \
 **相关入口**
 
 - [Guardrails Kit 源码与 README](https://github.com/stackpulse-lab/stackpulse-lab/tree/main/guardrails-kit)
-- [实战部署包 README（目录、一页试读与离线自检）](https://github.com/stackpulse-lab/stackpulse-lab/tree/main/offers/agent-guardrails-pack)
+- [实战部署包 README（完整目录树与一页试读）](https://github.com/stackpulse-lab/stackpulse-lab/tree/main/offers/agent-guardrails-pack)
 - [PulseWatch：定时任务心跳监控与外部死亡开关](https://hook.kogasa.xyz)
 - [Webhook 在线调试与 HMAC 加签验签（飞书 / 钉钉 / 企业微信）](https://hook.kogasa.xyz/webhook-tester)
 - [Cron / systemd OnCalendar / DST 在线体检](https://hook.kogasa.xyz/cron-dst-checker)

@@ -19,7 +19,9 @@ Prompt 里写「不要超预算」不是护栏。真正的护栏是在模型之�
 > 开源脚手架只是零件；**买断制实战包**把 32 天仅耗 ¥14.40（日均 ¥0.45）的无人值守方法论 + 国内 2C2G 一键部署 + 飞书/钉钉/企微熔断卡片 + `HARNESS_TEMPLATE/` 打包成可直接落地的 zip。
 > 早鸟价 **¥9.9 买断**，另**免费附赠原价 ¥49/年 PulseWatch Pro 激活码**（50 个心跳监控位，自动发码，限前 20 名）。购买入口：[爱发电 · StackPulse Lab](https://afdian.com/a/stackpulse-lab)（选 ¥9.9 档并备注「Guardrails 实战包」与接收邮箱）。
 
-**完整目录树（`offers/agent-guardrails-pack/`，100% 脱敏、零依赖、可离线自检）**
+**交付包完整目录树（`offers/agent-guardrails-pack/`，100% 脱敏、零依赖、可离线自检）**
+
+> 公开仓库只保留[实战包说明与目录树](../offers/agent-guardrails-pack/README.md)和[1 页试读](../offers/agent-guardrails-pack/manual/preview-1page.zh.md)；下列其余文件均为 ¥9.9 买断后 zip 内交付物。
 
 ```text
 agent-guardrails-pack/
@@ -46,7 +48,7 @@ agent-guardrails-pack/
 ```
 
 - **[1 页手册公开试读预览](../offers/agent-guardrails-pack/manual/preview-1page.zh.md)**（先看再决定：真实账本、五状态机、双熔断退出码、7 天落地清单）
-- **[实战包完整说明与验收步骤](../offers/agent-guardrails-pack/README.md)**（含 `selftest.py` / `build_pack_zip.py` / 零泄露边界）
+- **[实战包完整说明与验收步骤](../offers/agent-guardrails-pack/README.md)**（完整目录树、购买交付流程与零泄露边界）
 
 ---
 
