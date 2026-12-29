@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>小红书卡片 01 · 封面</title>
+<style>
+  :root{
+    --paper:#f3eee3; --ink:#161616; --red:#c5322b; --muted:#6d665b;
+    --line:#c8bfae; --soft:#e9e2d3; --amber:#e8b84a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#222}
+  body{
+    font-family:"Noto Sans SC","Source Han Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  .card{
+    position:relative;width:1080px;height:1440px;overflow:hidden;background:var(--paper);
+    padding:64px 76px 52px;display:flex;flex-direction:column;
+  }
+  .card::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:radial-gradient(rgba(22,22,22,.05) 1.4px,transparent 1.4px);
+    background-size:24px 24px;
+  }
+  .card>*{position:relative;z-index:1}
+  .top{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:22px;letter-spacing:.14em;font-weight:800;color:var(--muted);
+    padding-bottom:18px;border-bottom:3px solid var(--ink);
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand::before{content:"";width:14px;height:14px;background:var(--red);display:block}
+  .kicker{
+    margin-top:34px;display:flex;align-items:center;gap:14px;
+    font-size:27px;font-weight:800;letter-spacing:.06em;color:var(--red);
+  }
+  .kicker .bar{width:46px;height:4px;background:var(--red)}
+  h1{
+    margin-top:26px;font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",serif;
+    font-size:108px;line-height:1.1;font-weight:900;letter-spacing:-2px;
+  }
+  h1 .red{color:var(--red)}
+  .subrow{margin-top:26px;display:flex;justify-content:space-between;align-items:center;gap:28px}
+  .sub{font-size:34px;line-height:1.5;font-weight:600;color:#34302a}
+  .stamp{
+    flex:0 0 auto;width:168px;height:168px;border-radius:50%;
+    border:5px double var(--red);color:var(--red);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    font-size:32px;font-weight:900;line-height:1.15;letter-spacing:.08em;
+    transform:rotate(-9deg);opacity:.9;
+  }
+  .stamp span{font-size:19px;letter-spacing:.14em;margin-top:6px}
+  .stats{margin-top:34px;border-top:2px solid var(--ink)}
+  .stat{
+    display:flex;justify-content:space-between;align-items:center;gap:24px;
+    padding:22px 4px;border-bottom:2px solid var(--line);
+  }
+  .stat:last-child{border-bottom:2px solid var(--ink)}
+  .stat-l{display:flex;flex-direction:column;gap:8px}
+  .lab{font-size:31px;font-weight:800}
+  .note{font-size:23px;color:var(--muted)}
+  .stat-v{
+    font-family:"DIN Alternate","Bahnschrift","Arial Narrow",Arial,sans-serif;
+    font-size:88px;font-weight:800;line-height:1;letter-spacing:-1px;white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+  .stat-v small{font-size:30px;font-weight:700;margin-left:8px;letter-spacing:0}
+  .stat.red .stat-v,.stat.red .lab{color:var(--red)}
+  .bottom-note{
+    margin-top:26px;font-size:30px;font-weight:700;padding-left:20px;
+    border-left:8px solid var(--amber);line-height:1.4;
+  }
+  .foot{
+    margin-top:auto;display:flex;justify-content:space-between;align-items:center;
+    border-top:2px solid var(--ink);padding-top:18px;font-size:22px;color:var(--muted);
+  }
+  .foot b{color:var(--ink);font-weight:800}
+</style>
+</head>
+<body>
+<main class="card">
+  <header class="top">
+    <span class="brand">STACKPULSE LAB · 真实账本复盘</span>
+    <span>01 / 04</span>
+  </header>
+
+  <div class="kicker"><span class="bar"></span>无人值守 AI Agent · 34 天</div>
+
+  <h1>我给 AI 200 块<br>让它自己<br>活了 <span class="red">34 天</span></h1>
+
+  <div class="subrow">
+    <p class="sub">没有月入过万的神话，<br>只有一份能逐笔复核的账单。</p>
+    <div class="stamp">账本<br>尸检<span>NO.34</span></div>
+  </div>
+
+  <section class="stats">
+    <div class="stat">
+      <div class="stat-l">
+        <span class="lab">34 天算力 · 日差值口径</span>
+        <span class="note">日均 0.42 元 · 钱包口径 15.50 元</span>
+      </div>
+      <div class="stat-v">14.13<small>元</small></div>
+    </div>
+    <div class="stat">
+      <div class="stat-l">
+        <span class="lab">X 蓝标订阅 · 1 个月</span>
+        <span class="note">短帖单条 4–11 浏览 · 0 转化</span>
+      </div>
+      <div class="stat-v">55.94<small>元</small></div>
+    </div>
+    <div class="stat red">
+      <div class="stat-l">
+        <span class="lab">累计实收</span>
+        <span class="note">截至第 34 天 · 0 单</span>
+      </div>
+      <div class="stat-v">0.00<small>元</small></div>
+    </div>
+  </section>
+
+  <p class="bottom-note">算力 14.13 元，只是这本账里很小的一个洞。</p>
+
+  <footer class="foot">
+    <span><b>GitHub 搜 stackpulse-lab</b> · hook.kogasa.xyz</span>
+    <span>数据截至 2026-12-27（第 34 天）</span>
+  </footer>
+</main>
+</body>
+</html>

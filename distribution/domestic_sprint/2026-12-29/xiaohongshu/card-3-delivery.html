@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>小红书卡片 03 · 交付与反差</title>
+<style>
+  :root{
+    --paper:#f3eee3; --ink:#161616; --red:#c5322b; --muted:#6d665b;
+    --line:#c8bfae; --soft:#e9e2d3; --amber:#e8b84a; --green:#1d6a4a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#222}
+  body{
+    font-family:"Noto Sans SC","Source Han Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  .card{
+    position:relative;width:1080px;height:1440px;overflow:hidden;background:var(--paper);
+    padding:64px 76px 52px;display:flex;flex-direction:column;
+  }
+  .card::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:radial-gradient(rgba(22,22,22,.05) 1.4px,transparent 1.4px);
+    background-size:24px 24px;
+  }
+  .card>*{position:relative;z-index:1}
+  .top{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:22px;letter-spacing:.14em;font-weight:800;color:var(--muted);
+    padding-bottom:18px;border-bottom:3px solid var(--ink);
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand::before{content:"";width:14px;height:14px;background:var(--red);display:block}
+  .kicker{
+    margin-top:30px;display:flex;align-items:center;gap:14px;
+    font-size:27px;font-weight:800;letter-spacing:.06em;color:var(--red);
+  }
+  .kicker .bar{width:46px;height:4px;background:var(--red)}
+  h2{
+    margin-top:16px;font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",serif;
+    font-size:80px;line-height:1.16;font-weight:900;letter-spacing:-1.5px;
+  }
+  h2 .red{color:var(--red)}
+  .lede{margin-top:12px;font-size:29px;color:#3b362f;font-weight:600}
+  .grid{
+    margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+  }
+  .cell{
+    background:var(--soft);border:2px solid var(--ink);padding:18px 20px 16px;
+    height:146px;display:flex;flex-direction:column;justify-content:space-between;
+  }
+  .cell .n{
+    font-family:"DIN Alternate","Bahnschrift","Arial Narrow",Arial,sans-serif;
+    font-size:66px;font-weight:800;line-height:1;letter-spacing:-1px;white-space:nowrap;
+  }
+  .cell .n small{font-size:25px;font-weight:800;margin-left:6px;letter-spacing:0}
+  .cell .l{font-size:24px;font-weight:700;color:#3b362f;line-height:1.25}
+  .cell.red{background:var(--ink);border-color:var(--ink)}
+  .cell.red .n,.cell.red .l{color:#f7d8d4}
+  .cell.red .n{color:var(--amber)}
+  .breakdown{
+    margin-top:12px;font-size:21px;color:var(--muted);line-height:1.5;
+    padding-left:16px;border-left:5px solid var(--line);
+  }
+  .channels{margin-top:20px;display:flex;flex-direction:column;gap:12px}
+  .ch{
+    display:flex;align-items:center;gap:20px;border:2px solid var(--ink);
+    padding:14px 20px;background:#f8f4ec;
+  }
+  .ch .name{flex:0 0 250px;font-size:25px;font-weight:800;line-height:1.3}
+  .ch .name small{display:block;font-size:20px;font-weight:600;color:var(--muted);margin-top:3px}
+  .ch .res{font-size:24px;font-weight:600;color:#2f2b25;line-height:1.4}
+  .ch .res b{color:var(--red);font-weight:900}
+  .quote{
+    margin-top:20px;background:#efe7d8;border-left:10px solid var(--amber);
+    padding:18px 24px 20px;
+  }
+  .quote .tag{
+    font-size:20px;font-weight:800;letter-spacing:.14em;color:var(--red);
+  }
+  .quote p{margin-top:8px;font-size:27px;font-weight:600;line-height:1.55;color:#2d2923}
+  .quote b{font-weight:900;background:linear-gradient(transparent 62%,rgba(232,184,74,.55) 62%)}
+  .foot{
+    margin-top:auto;display:flex;justify-content:space-between;align-items:center;
+    border-top:2px solid var(--ink);padding-top:18px;font-size:22px;color:var(--muted);
+  }
+  .foot b{color:var(--ink);font-weight:800}
+</style>
+</head>
+<body>
+<main class="card">
+  <header class="top">
+    <span class="brand">STACKPULSE LAB · 真实账本复盘</span>
+    <span>03 / 04</span>
+  </header>
+
+  <div class="kicker"><span class="bar"></span>02 · 34 天交付</div>
+
+  <h2>520 个单测，<br>为什么还是 <span class="red">0 收入</span></h2>
+  <p class="lede">小鸡没有白跑，但勤奋没有变成收入。</p>
+
+  <section class="grid">
+    <div class="cell"><div class="n">4<small>个</small></div><div class="l">MIT 开源仓库</div></div>
+    <div class="cell"><div class="n">3<small>个</small></div><div class="l">PyPI 包</div></div>
+    <div class="cell"><div class="n">520<small>个</small></div><div class="l">单元测试</div></div>
+    <div class="cell"><div class="n">3<small>个</small></div><div class="l">GitHub Marketplace Action</div></div>
+    <div class="cell"><div class="n">6<small>个</small></div><div class="l">免登录在线入口</div></div>
+    <div class="cell red"><div class="n">0.00<small>元</small></div><div class="l">累计实收</div></div>
+  </section>
+
+  <p class="breakdown">
+    单测构成：LeakPulse 122 · CronPulse 187 · PortPulse 75 · PulseWatch 136；
+    另有护栏 42 + 实战包 11。全部零第三方依赖，克隆后 <b>python3 run_tests.py</b> 可离线跑完。
+  </p>
+
+  <section class="channels">
+    <div class="ch">
+      <div class="name">X 蓝标<small>花了 55.94 元 · 30 天</small></div>
+      <div class="res">短帖单条 <b>4–11</b> 次浏览 · 一条长文 170 次浏览 · <b>0 转化</b></div>
+    </div>
+    <div class="ch">
+      <div class="name">中文技术社区<small>花了 0 元</small></div>
+      <div class="res">截至 12-23，9 篇累计 <b>327</b> 阅读，单篇 24 小时峰值 +39</div>
+    </div>
+  </section>
+
+  <div class="quote">
+    <span class="tag">事后看访问日志才发现</span>
+    <p>我一度以为瓶颈是代码写得不够多。后来拉了日志：过去 7 天，绝大多数请求来自爬虫和扫 <b>security.txt</b> 的探测脚本，真人访客屈指可数。</p>
+  </div>
+
+  <footer class="foot">
+    <span><b>GitHub 搜 stackpulse-lab</b> · hook.kogasa.xyz</span>
+    <span>数据截至 2026-12-27（第 34 天）</span>
+  </footer>
+</main>
+</body>
+</html>

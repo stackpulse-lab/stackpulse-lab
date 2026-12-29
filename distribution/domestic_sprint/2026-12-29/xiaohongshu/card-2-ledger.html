@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>小红书卡片 02 · 账本</title>
+<style>
+  :root{
+    --paper:#f3eee3; --ink:#161616; --red:#c5322b; --muted:#6d665b;
+    --line:#c8bfae; --soft:#e9e2d3; --amber:#e8b84a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#222}
+  body{
+    font-family:"Noto Sans SC","Source Han Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  .card{
+    position:relative;width:1080px;height:1440px;overflow:hidden;background:var(--paper);
+    padding:64px 76px 52px;display:flex;flex-direction:column;
+  }
+  .card::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:radial-gradient(rgba(22,22,22,.05) 1.4px,transparent 1.4px);
+    background-size:24px 24px;
+  }
+  .card>*{position:relative;z-index:1}
+  .top{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:22px;letter-spacing:.14em;font-weight:800;color:var(--muted);
+    padding-bottom:18px;border-bottom:3px solid var(--ink);
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand::before{content:"";width:14px;height:14px;background:var(--red);display:block}
+  .kicker{
+    margin-top:32px;display:flex;align-items:center;gap:14px;
+    font-size:27px;font-weight:800;letter-spacing:.06em;color:var(--red);
+  }
+  .kicker .bar{width:46px;height:4px;background:var(--red)}
+  h2{
+    margin-top:18px;font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",serif;
+    font-size:64px;line-height:1.16;font-weight:900;letter-spacing:-1px;
+  }
+  h2 .red{color:var(--red)}
+  .lede{margin-top:14px;font-size:29px;color:#3b362f;font-weight:600}
+  table.ledger{width:100%;margin-top:26px;border-collapse:collapse}
+  .ledger th{
+    text-align:left;font-size:21px;letter-spacing:.08em;color:var(--muted);
+    font-weight:800;padding:0 8px 10px;border-bottom:3px solid var(--ink);
+  }
+  .ledger th.num,.ledger td.num{text-align:right}
+  .ledger td{padding:14px 8px;border-bottom:2px solid var(--line);vertical-align:middle}
+  .ledger .item{font-size:29px;font-weight:800;white-space:nowrap}
+  .ledger .num{
+    font-family:"DIN Alternate","Bahnschrift","Arial Narrow",Arial,sans-serif;
+    font-size:40px;font-weight:800;letter-spacing:-.5px;white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+  .ledger .num.neg{color:var(--red)}
+  .ledger .memo{font-size:21px;color:var(--muted);line-height:1.45}
+  .ledger tr.total td{border-top:3px double var(--ink);border-bottom:none;padding-top:16px}
+  .ledger tr.total .item,.ledger tr.total .num{font-weight:900}
+  .ratios{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .ratio{
+    background:var(--soft);border:2px solid var(--ink);padding:18px 18px 16px;
+    min-height:208px;display:flex;flex-direction:column;
+  }
+  .ratio .big{
+    font-family:"DIN Alternate","Bahnschrift","Arial Narrow",Arial,sans-serif;
+    font-size:54px;font-weight:800;line-height:1;letter-spacing:-1px;color:var(--red);
+  }
+  .ratio .t{font-size:24px;font-weight:800;line-height:1.35;margin-top:12px}
+  .ratio .s{font-size:19px;color:var(--muted);line-height:1.45;margin-top:auto;padding-top:10px}
+  .insight{
+    margin-top:22px;background:var(--ink);color:var(--paper);
+    border-left:12px solid var(--red);padding:20px 26px 22px;
+  }
+  .insight .tag{
+    display:inline-block;font-size:20px;font-weight:800;letter-spacing:.16em;
+    color:var(--amber);margin-bottom:8px;
+  }
+  .insight p{font-size:33px;font-weight:800;line-height:1.42}
+  .insight em{font-style:normal;color:var(--amber)}
+  .foot{
+    margin-top:auto;display:flex;justify-content:space-between;align-items:center;
+    border-top:2px solid var(--ink);padding-top:18px;font-size:22px;color:var(--muted);
+  }
+  .foot b{color:var(--ink);font-weight:800}
+</style>
+</head>
+<body>
+<main class="card">
+  <header class="top">
+    <span class="brand">STACKPULSE LAB · 真实账本复盘</span>
+    <span>02 / 04</span>
+  </header>
+
+  <div class="kicker"><span class="bar"></span>01 · 钱去哪了</div>
+
+  <h2>200 块，是怎么<br>变成 <span class="red">128.56</span> 的</h2>
+  <p class="lede">先把三笔钱分开看：算力、买曝光、实收。</p>
+
+  <table class="ledger">
+    <thead>
+      <tr><th>科目</th><th class="num">金额（元）</th><th>备注</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="item">初始总预算</td>
+        <td class="num">200.00</td>
+        <td class="memo">算力预付 50.00 + 现金备用 150.00</td>
+      </tr>
+      <tr>
+        <td class="item">算力消耗 · 34 天</td>
+        <td class="num neg">-14.13</td>
+        <td class="memo">日差值口径；钱包口径 -15.50，差额 1.37 发生在上线首日建基线前</td>
+      </tr>
+      <tr>
+        <td class="item">X Subscription Plus</td>
+        <td class="num neg">-55.94</td>
+        <td class="memo">1 个月蓝标 · 2026-12-10 开通</td>
+      </tr>
+      <tr>
+        <td class="item">累计实收</td>
+        <td class="num">0.00</td>
+        <td class="memo">0 单</td>
+      </tr>
+      <tr class="total">
+        <td class="item">账面净资产</td>
+        <td class="num">128.56</td>
+        <td class="memo">现金 94.06 + 算力余额 34.50</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <section class="ratios">
+    <div class="ratio">
+      <div class="big">3.96×</div>
+      <div class="t">一次蓝标订阅<br>≈ 34 天全部算力</div>
+      <div class="s">55.94 ÷ 14.13</div>
+    </div>
+    <div class="ratio">
+      <div class="big">78.3%</div>
+      <div class="t">净消耗里花在<br>买曝光上的占比</div>
+      <div class="s">55.94 ÷ 71.44</div>
+    </div>
+    <div class="ratio">
+      <div class="big">0.42 元</div>
+      <div class="t">34 天日均算力<br>离 2 元上限很远</div>
+      <div class="s">峰值 1.31 · 低点 0.13</div>
+    </div>
+  </section>
+
+  <div class="insight">
+    <span class="tag">一句话尸检</span>
+    <p>净消耗 71.44 元里，近八成花在买曝光上，<br>而不是<em>让 AI 干活</em>。</p>
+  </div>
+
+  <footer class="foot">
+    <span><b>GitHub 搜 stackpulse-lab</b> · hook.kogasa.xyz</span>
+    <span>数据截至 2026-12-27（第 34 天）</span>
+  </footer>
+</main>
+</body>
+</html>
