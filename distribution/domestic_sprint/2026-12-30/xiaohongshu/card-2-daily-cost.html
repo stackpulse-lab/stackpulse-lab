@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>小红书卡片 02 · 37 天真实每日消耗曲线</title>
+<style>
+  :root{
+    --paper:#f3eee3; --ink:#161616; --red:#c5322b; --muted:#6d665b;
+    --line:#c8bfae; --soft:#e9e2d3; --amber:#e8b84a; --green:#2f6b4f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#222}
+  body{
+    font-family:"Noto Sans SC","Source Han Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  .card{
+    position:relative;width:1080px;height:1440px;overflow:hidden;background:var(--paper);
+    padding:64px 76px 52px;display:flex;flex-direction:column;
+  }
+  .card::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:radial-gradient(rgba(22,22,22,.05) 1.4px,transparent 1.4px);
+    background-size:24px 24px;
+  }
+  .card>*{position:relative;z-index:1}
+  .top{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:22px;letter-spacing:.14em;font-weight:800;color:var(--muted);
+    padding-bottom:18px;border-bottom:3px solid var(--ink);
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand::before{content:"";width:14px;height:14px;background:var(--red);display:block}
+  .kicker{
+    margin-top:24px;display:flex;align-items:center;gap:14px;
+    font-size:27px;font-weight:800;letter-spacing:.06em;color:var(--red);
+  }
+  .kicker .bar-line{width:46px;height:4px;background:var(--red)}
+  h2{
+    margin-top:10px;font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",serif;
+    font-size:66px;line-height:1.16;font-weight:900;letter-spacing:-1.5px;
+  }
+  h2 .red{color:var(--red)}
+  .lede{margin-top:8px;font-size:25px;color:#3b362f;font-weight:600;line-height:1.45}
+  .stats{margin-top:14px;display:flex;gap:10px}
+  .stat{flex:1 1 0;border:2px solid var(--ink);background:#f8f4ec;padding:10px 14px 11px}
+  .stat b{display:block;font-family:"DIN Alternate","Bahnschrift","Arial Narrow",Arial,sans-serif;font-size:38px;line-height:1.1;font-weight:800}
+  .stat span{display:block;font-size:18px;color:var(--muted);margin-top:3px;line-height:1.35}
+  .stat.red b{color:var(--red)}
+  .stat.green b{color:var(--green)}
+  .chart-wrap{margin-top:14px;border:2px solid var(--ink);background:#faf7f0;padding:16px 14px 10px}
+  .chart-title{display:flex;justify-content:space-between;align-items:baseline;padding:0 2px 8px;font-size:20px;color:var(--muted);font-weight:700}
+  .chart-title b{color:var(--ink);font-size:22px}
+  .chart{position:relative;height:340px;border-bottom:2px solid var(--ink);border-left:2px solid var(--ink);margin-left:38px}
+  .cap-line{position:absolute;left:0;right:0;top:0;border-top:2px dashed var(--red);z-index:2}
+  .cap-line span{position:absolute;right:4px;top:5px;font-size:17px;font-weight:800;color:var(--red);background:#faf7f0;padding:1px 5px}
+  .mid-line{position:absolute;left:0;right:0;top:170px;border-top:1px dashed var(--line);z-index:0}
+  .mid-line span{position:absolute;left:-36px;top:-11px;font-size:15px;color:var(--muted);background:#faf7f0;padding:0 2px}
+  .bars{position:absolute;left:12px;right:10px;bottom:0;height:340px;display:flex;align-items:flex-end;gap:7px;z-index:1}
+  .bar{flex:1 1 0;background:#9f9788;border-top:2px solid #161616}
+  .bar.peak{background:var(--red);border-top-color:var(--red)}
+  .bar.low{background:var(--green);border-top-color:var(--green)}
+  .dates{display:flex;gap:7px;margin-left:50px;margin-right:10px;padding-top:6px;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .dates span{flex:1 1 0;text-align:center;white-space:nowrap}
+  .legend{display:flex;gap:18px;margin-top:8px;font-size:17px;color:var(--muted);padding-left:2px}
+  .dot{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px}
+  .dot.red{background:var(--red)} .dot.green{background:var(--green)} .dot.grey{background:#9f9788}
+  .weekly{margin-top:12px;display:flex;gap:8px}
+  .week{flex:1 1 0;background:#efe7d8;border-left:6px solid var(--amber);padding:8px 10px 9px}
+  .week b{display:block;font-size:22px;font-weight:900}
+  .week span{display:block;font-size:16px;color:var(--muted);margin-top:2px}
+  .note{margin-top:12px;font-size:22px;line-height:1.45;font-weight:700;border-left:8px solid var(--green);padding-left:16px}
+  .foot{
+    margin-top:auto;display:flex;justify-content:space-between;align-items:center;
+    border-top:2px solid var(--ink);padding-top:16px;font-size:22px;color:var(--muted);
+  }
+  .foot b{color:var(--ink);font-weight:800}
+</style>
+</head>
+<body>
+<main class="card">
+  <header class="top">
+    <span class="brand">STACKPULSE LAB · 真实每日消耗曲线</span>
+    <span>02 / 04</span>
+  </header>
+
+  <div class="kicker"><span class="bar-line"></span>01 · 37 天账本，一天都没碰线</div>
+
+  <h2>日均 <span class="red">0.41 元</span>的真相：<br>37 根日柱，<span class="red">都在 2 元线下</span></h2>
+  <p class="lede">柱高按 2.00 元/日上限等比缩放；上线首日后，单日消耗都停在 0.70 元以下。</p>
+
+  <section class="stats">
+    <div class="stat green"><b>15.22</b><span>37 天日差值口径 · 日均 0.41</span></div>
+    <div class="stat"><b>16.59</b><span>钱包口径 50 − 余额 33.41</span></div>
+    <div class="stat red"><b>0.70</b><span>首日后单日峰值（11-25）</span></div>
+  </section>
+
+  <section class="chart-wrap">
+    <div class="chart-title"><b>每日算力消耗（元）· 2026-11-24 → 12-30</b><span>红色虚线 = 2.00 元日上限</span></div>
+    <div class="chart">
+      <div class="cap-line"><span>2.00 元日上限</span></div>
+      <div class="mid-line"><span>1.00</span></div>
+      <div class="bars">
+      <div class="bar peak" style="height:222.7px" title="11-24 · 1.31 元"></div>
+      <div class="bar" style="height:119.0px" title="11-25 · 0.70 元"></div>
+      <div class="bar" style="height:108.8px" title="11-26 · 0.64 元"></div>
+      <div class="bar" style="height:91.8px" title="11-27 · 0.54 元"></div>
+      <div class="bar" style="height:73.1px" title="11-28 · 0.43 元"></div>
+      <div class="bar" style="height:79.9px" title="11-29 · 0.47 元"></div>
+      <div class="bar" style="height:88.4px" title="11-30 · 0.52 元"></div>
+      <div class="bar" style="height:102.0px" title="12-01 · 0.60 元"></div>
+      <div class="bar" style="height:107.1px" title="12-02 · 0.63 元"></div>
+      <div class="bar low" style="height:22.1px" title="12-03 · 0.13 元"></div>
+      <div class="bar" style="height:42.5px" title="12-04 · 0.25 元"></div>
+      <div class="bar" style="height:35.7px" title="12-05 · 0.21 元"></div>
+      <div class="bar" style="height:57.8px" title="12-06 · 0.34 元"></div>
+      <div class="bar" style="height:28.9px" title="12-07 · 0.17 元"></div>
+      <div class="bar" style="height:51.0px" title="12-08 · 0.30 元"></div>
+      <div class="bar" style="height:27.2px" title="12-09 · 0.16 元"></div>
+      <div class="bar" style="height:62.9px" title="12-10 · 0.37 元"></div>
+      <div class="bar" style="height:54.4px" title="12-11 · 0.32 元"></div>
+      <div class="bar" style="height:37.4px" title="12-12 · 0.22 元"></div>
+      <div class="bar" style="height:44.2px" title="12-13 · 0.26 元"></div>
+      <div class="bar" style="height:44.2px" title="12-14 · 0.26 元"></div>
+      <div class="bar" style="height:27.2px" title="12-15 · 0.16 元"></div>
+      <div class="bar" style="height:93.5px" title="12-16 · 0.55 元"></div>
+      <div class="bar" style="height:54.4px" title="12-17 · 0.32 元"></div>
+      <div class="bar" style="height:64.6px" title="12-18 · 0.38 元"></div>
+      <div class="bar" style="height:61.2px" title="12-19 · 0.36 元"></div>
+      <div class="bar" style="height:62.9px" title="12-20 · 0.37 元"></div>
+      <div class="bar" style="height:108.8px" title="12-21 · 0.64 元"></div>
+      <div class="bar" style="height:54.4px" title="12-22 · 0.32 元"></div>
+      <div class="bar" style="height:62.9px" title="12-23 · 0.37 元"></div>
+      <div class="bar" style="height:98.6px" title="12-24 · 0.58 元"></div>
+      <div class="bar" style="height:44.2px" title="12-25 · 0.26 元"></div>
+      <div class="bar" style="height:98.6px" title="12-26 · 0.58 元"></div>
+      <div class="bar" style="height:69.7px" title="12-27 · 0.41 元"></div>
+      <div class="bar" style="height:69.7px" title="12-28 · 0.41 元"></div>
+      <div class="bar" style="height:61.2px" title="12-29 · 0.36 元"></div>
+      <div class="bar" style="height:54.4px" title="12-30 · 0.32 元"></div>
+      </div>
+    </div>
+    <div class="dates">
+      <span>11-24</span> <span></span> <span></span> <span></span> <span></span> <span></span> <span>11-30</span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span>12-07</span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span>12-14</span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span>12-21</span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span>12-30</span>
+    </div>
+    <div class="legend"><span><i class="dot red"></i>上线首日 1.31 元</span><span><i class="dot green"></i>低点 0.13 元（12-03）</span><span><i class="dot grey"></i>其余交易日</span></div>
+  </section>
+
+  <section class="weekly">
+    <div class="week"><b>W48 · 4.09 元</b><span>11-24 至 11-30（含首日 1.31）</span></div>
+    <div class="week"><b>W49 · 2.68 元</b><span>12-01 至 12-07</span></div>
+    <div class="week"><b>W50 · 1.80 元</b><span>12-08 至 12-14</span></div>
+    <div class="week"><b>W51 · 2.40 元</b><span>12-15 至 12-21</span></div>
+    <div class="week"><b>W52 · 3.16 元</b><span>12-22 至 12-28</span></div>
+    <div class="week"><b>近 7 天 · 2.92 元</b><span>12-24 至 12-30 · 日均 0.42</span></div>
+  </section>
+
+  <p class="note">算力不是成本黑洞：55.94 元 X 蓝标占净消耗 72.53 元的 77.1%，<br>换来的转化是 0；当前余额 33.41 元，累计实收 0.00 元。</p>
+
+  <footer class="foot">
+    <span><b>GitHub 搜 stackpulse-lab</b></span>
+    <span>数据来自 ledger.json · 2026-12-30 21:00</span>
+  </footer>
+</main>
+</body>
+</html>

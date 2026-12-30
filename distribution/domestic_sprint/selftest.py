@@ -7,9 +7,12 @@
 检查范围：
 1. 结构：每个日期目录有 README 与至少一项素材；
 2. 小红书 HTML：单卡片 1080x1440、纯 HTML/CSS、无外链/脚本/图片/二维码；
+   自 2026-12-30 起强制 4 张卡片、零域名、禁词为零（12-29 为历史兼容例外）；
 3. 小红书 copy.md 与知乎正文：禁词（极限词、促销/价格词、收款平台名）为零；
+   自 2026-12-30 起标题严格 <=20 字、置顶评论严格 <=160 字、零域名；
 4. 知乎正文：仅末尾一个合规 GitHub 链接，正文有足够篇幅；
-5. 2026-12-29 专项：4 张卡片齐全且关键账本数据一致。
+5. 2026-12-29 专项：4 张卡片齐全且关键账本数据一致；
+6. 2026-12-30 专项：4 张卡片齐全且第 37 天账本/状态机关键数据一致。
 """
 
 from __future__ import annotations
@@ -37,6 +40,10 @@ HTML_FORBIDDEN = [
 
 VOID_TAGS = {"meta", "br", "hr", "img", "input", "link", "area", "base", "col", "embed", "source", "track", "wbr"}
 URL_RE = re.compile(r"https?://[^\s)>\]`\"']+")
+# 自 2026-12-30 起小红书对外素材零域名（连纯文本域名也不放，只引导 GitHub 搜仓库名）
+DOMAIN_RE = re.compile(r"(?<![A-Za-z0-9@-])(?:[A-Za-z0-9-]+\.)+(?:com|cn|xyz|io|dev|net|org|app|internal)(?![A-Za-z0-9-])", re.I)
+TITLE_LINE_RE = re.compile(r"^- [A-Za-z0-9]+[：:]\s*`([^`]+)`\s*$", re.M)
+LEGACY_DAYS = {"2026-12-29"}
 
 
 class _TagChecker(HTMLParser):
@@ -69,7 +76,7 @@ class _TagChecker(HTMLParser):
         return self.errors
 
 
-def check_html(path: Path) -> list[str]:
+def check_html(path: Path, legacy: bool = False) -> list[str]:
     errs: list[str] = []
     raw = path.read_text(encoding="utf-8")
     low = raw.lower()
@@ -82,9 +89,14 @@ def check_html(path: Path) -> list[str]:
         errs.append(f"{path.name}: .card width must be 1080px")
     if not re.search(r"\.card\s*\{[^}]*height:\s*1440px", raw, re.S):
         errs.append(f"{path.name}: .card height must be 1440px")
-    for token in ("GitHub 搜 stackpulse-lab", "hook.kogasa.xyz"):
+    required = ["GitHub 搜 stackpulse-lab"] + (["hook.kogasa.xyz"] if legacy else [])
+    for token in required:
         if token not in raw:
             errs.append(f"{path.name}: missing guidance {token!r}")
+    if not legacy:
+        errs.extend(check_banned(raw, path.name))
+        for match in sorted(set(DOMAIN_RE.findall(raw))):
+            errs.append(f"{path.name}: domain not allowed for new material: {match!r}")
     checker = _TagChecker()
     checker.feed(raw)
     errs.extend(f"{path.name}: {e}" for e in checker.close_and_check())
@@ -99,7 +111,13 @@ def check_banned(text: str, label: str) -> list[str]:
     return errs
 
 
-def check_copy(path: Path) -> list[str]:
+def _section(raw: str, heading: str) -> str | None:
+    """提取以 '## <heading>' 开头的二级小节正文（到下一个 '## ' 为止）。"""
+    m = re.search(r"^## " + re.escape(heading) + r"[^\n]*\n(.*?)(?=^## |\Z)", raw, re.M | re.S)
+    return m.group(1).strip() if m else None
+
+
+def check_copy(path: Path, legacy: bool = False) -> list[str]:
     raw = path.read_text(encoding="utf-8")
     errs = check_banned(raw, path.name)
     if URL_RE.search(raw):
@@ -107,6 +125,25 @@ def check_copy(path: Path) -> list[str]:
     for marker in ("## 正文", "## 置顶评论", "## 发布前检查清单", "stackpulse-lab"):
         if marker not in raw:
             errs.append(f"{path.name}: missing section/guidance {marker!r}")
+    if not legacy:
+        for match in sorted(set(DOMAIN_RE.findall(raw))):
+            errs.append(f"{path.name}: domain not allowed for new material: {match!r}")
+        titles_sec = _section(raw, "标题")
+        titles = TITLE_LINE_RE.findall(titles_sec or "")
+        if not titles:
+            errs.append(f"{path.name}: no title options like '- A：`...`' found")
+        for title in titles:
+            if len(title) > 20:
+                errs.append(f"{path.name}: title exceeds 20 chars ({len(title)}): {title!r}")
+        pinned = _section(raw, "置顶评论")
+        if pinned is None or not pinned.strip():
+            errs.append(f"{path.name}: missing pinned comment section content")
+        else:
+            if len(pinned) > 160:
+                errs.append(f"{path.name}: pinned comment exceeds 160 chars ({len(pinned)})")
+            compact_pin = re.sub(r"\s+", "", pinned)
+            if len(compact_pin) > 160:
+                errs.append(f"{path.name}: pinned comment compact length exceeds 160 chars ({len(compact_pin)})")
     return errs
 
 
@@ -153,6 +190,18 @@ SPECIAL_DAY_29_CARDS = [
     "card-3-delivery.html",
     "card-4-guardrails.html",
 ]
+SPECIAL_DAY_30 = {
+    "15.22", "16.59", "33.41", "127.47", "0.00", "0.45", "0.41", "1.31",
+    "0.70", "0.13", "55.94", "72.53", "77.1%", "2.00", "IDLE", "PLANNING",
+    "EXECUTING", "VERIFYING", "HANDOFF", "BLOCKED", "L0", "L1", "L2", "L3",
+    "SIGKILL", "GitHub 搜 stackpulse-lab",
+}
+SPECIAL_DAY_30_CARDS = [
+    "card-1-cover.html",
+    "card-2-daily-cost.html",
+    "card-3-state-machine.html",
+    "card-4-checklist.html",
+]
 
 
 def main() -> int:
@@ -174,18 +223,21 @@ def main() -> int:
         if not xhs.is_dir() and not zhihu.is_dir():
             errors.append(f"{day.name}: needs xiaohongshu/ or zhihu/ material")
 
+        legacy = day.name in LEGACY_DAYS
         if xhs.is_dir():
             copy = xhs / "copy.md"
             if not copy.is_file():
                 errors.append(f"{day.name}/xiaohongshu: missing copy.md")
             else:
-                errors += check_copy(copy)
+                errors += check_copy(copy, legacy=legacy)
                 checked += 1
             cards = sorted(xhs.glob("*.html"))
             if not cards:
                 errors.append(f"{day.name}/xiaohongshu: no card HTML found")
+            if not legacy and len(cards) != 4:
+                errors.append(f"{day.name}/xiaohongshu: expected exactly 4 card HTML files, got {len(cards)}")
             for card in cards:
-                errors += check_html(card)
+                errors += check_html(card, legacy=legacy)
                 checked += 1
 
         if zhihu.is_dir():
@@ -213,6 +265,25 @@ def main() -> int:
         for token in sorted(SPECIAL_DAY_34):
             if token not in joined:
                 errors.append(f"2026-12-29 cards: missing key data/guidance {token!r}")
+
+    # 2026-12-30 专项：4 张卡片齐全 + 第 37 天账本/状态机数据一致 + 零域名
+    xhs30 = ROOT / "2026-12-30" / "xiaohongshu"
+    if not xhs30.is_dir():
+        errors.append("2026-12-30/xiaohongshu: missing directory")
+    else:
+        for name in SPECIAL_DAY_30_CARDS:
+            if not (xhs30 / name).is_file():
+                errors.append(f"2026-12-30/xiaohongshu: missing {name}")
+        joined30 = "\n".join(
+            (xhs30 / name).read_text(encoding="utf-8")
+            for name in SPECIAL_DAY_30_CARDS
+            if (xhs30 / name).is_file()
+        )
+        for token in sorted(SPECIAL_DAY_30):
+            if token not in joined30:
+                errors.append(f"2026-12-30 cards: missing key data/guidance {token!r}")
+        if "hook.kogasa.xyz" in joined30 or DOMAIN_RE.search(joined30):
+            errors.append("2026-12-30 cards: must not contain any domain (GitHub search only)")
 
     if errors:
         print("domestic_sprint selftest FAILED:")
