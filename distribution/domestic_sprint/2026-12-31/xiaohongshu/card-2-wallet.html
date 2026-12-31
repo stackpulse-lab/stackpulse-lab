@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>小红书卡片 02 · 护栏一 余额看门狗</title>
+<style>
+  :root{
+    --bg:#1D1F21; --panel:#24272A; --fg:#D4D6D9; --dim:#8C9196; --line:#4A4E57;
+    --amber:#D7AE68; --red:#CC6E66; --green:#8AB084; --blue:#81A2BE;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#111}
+  body{
+    font-family:"JetBrains Mono","Cascadia Mono","Fira Code","DejaVu Sans Mono","Noto Sans Mono CJK SC","Sarasa Mono SC",monospace;
+    color:var(--fg);-webkit-font-smoothing:antialiased;
+  }
+  .card{
+    width:1080px;height:1440px;overflow:hidden;background:var(--bg);
+    display:flex;flex-direction:column;font-size:24px;line-height:1.45;
+  }
+  .tmux-top,.tmux-bottom{
+    flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;
+    background:#141618;padding:9px 28px;font-size:19px;letter-spacing:.03em;
+    border-bottom:1.5px solid var(--line);
+  }
+  .tmux-bottom{border-bottom:none;border-top:1.5px solid var(--line);color:var(--dim);margin-top:auto}
+  .tmux-top .left{color:var(--green)}
+  .tmux-top .win{background:var(--amber);color:#1D1F21;font-weight:700;padding:1px 12px;margin-left:12px}
+  .tmux-top .right{color:var(--blue)}
+  .tmux-bottom b{color:var(--fg);font-weight:700}
+  .body{padding:24px 42px 18px;display:flex;flex-direction:column;gap:14px;flex:1 1 auto;min-height:0}
+  .kicker{font-size:24px;color:var(--amber);font-weight:700;letter-spacing:.03em}
+  h2{font-size:62px;line-height:1.17;font-weight:800;letter-spacing:-1px}
+  h2 .red{color:var(--red)}
+  h2 .amber{color:var(--amber)}
+  .lede{font-size:24px;color:var(--fg)}
+  .lede b{color:var(--blue)}
+  fieldset{border:1.5px solid var(--line);padding:12px 20px 14px;background:var(--panel)}
+  legend{padding:0 10px;color:var(--amber);font-size:21px;font-weight:700}
+  .term{font-size:21px;line-height:1.55;white-space:pre}
+  .term .p{color:var(--green)}
+  .term .d{color:var(--dim)}
+  .term .r{color:var(--red)}
+  .term .g{color:var(--green)}
+  .term .a{color:var(--amber)}
+  .term .b{color:var(--blue)}
+  .callout{border-left:6px solid var(--red);padding:8px 0 8px 18px;font-size:23px;line-height:1.5}
+  .callout b{color:var(--amber)}
+  .footline{font-size:21px;color:var(--dim)}
+</style>
+</head>
+<body>
+<main class="card">
+  <header class="tmux-top">
+    <span class="left">[stackpulse] 1:wallet — budget_watchdog.py<span class="win">01 / 03</span></span>
+    <span class="right">exit code is the contract</span>
+  </header>
+
+  <div class="body">
+    <p class="kicker">▍护栏 01 · 非 LLM 余额看门狗</p>
+    <h2>Prompt 写「别超预算」<br><span class="red">进程只认余额差值</span></h2>
+    <p class="lede">按日基线 <b>baseline − balance = spent</b>；到线就 <b>circuit_open</b>，不是弹窗，是信号。</p>
+
+    <fieldset>
+      <legend>▍实拍 1 · poll：到线熔断，充值也洗不掉当天消耗</legend>
+      <div class="term"><span class="p">$</span> budget_watchdog.py poll --cap-cny 2.0
+
+余额 40.00 → baseline 40.00  spent 0.00  <span class="g">exit 0</span>
+余额 38.00 → baseline 40.00  spent 2.00  <span class="r">exit 3  circuit_open=true</span>
+余额 45.00 → 检测到充值，baseline 平移为 <span class="a">47.00</span>
+             spent 仍是 <span class="a">2.00</span> · circuit_open 仍为 <span class="r">true</span>  <span class="r">exit 3</span>
+
+<span class="d"># 状态文件 0600 · 原子写入 · JSON 里没有 API Key</span></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>▍实拍 2 · supervise：超限杀整个进程组</legend>
+      <div class="term"><span class="p">$</span> budget_watchdog.py supervise --cap-cny 2.0 \
+    --provider command --balance-cmd "python3 bal_seq.py" \
+    --interval 1 --max-polls 4 -- sh -c 'while true; do sleep 1; echo tick; done'
+
+{"event": "poll", "balance_cny": 37.6, "spent_cny": 2.4, "circuit_open": <span class="red">true</span>}
+{"event": "finished", "status": "circuit_open", "child_returncode": <span class="r">-9</span>}
+<span class="r">exit=3</span>
+
+<span class="p">$</span> pgrep -af 'sleep 1.*tick' | grep -v pgrep || echo "no orphan"
+<span class="g">no orphan</span></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>▍为什么是 killpg 而不是只杀父进程</legend>
+      <div class="term"><span class="g">├─</span> 只杀主进程 → shell / 重试子进程变孤儿，继续调 API
+<span class="g">├─</span> start_new_session=True → 子进程自成一个进程组
+<span class="g">└─</span> os.killpg(..., SIGKILL) → 整棵进程树一起收走
+
+<span class="r">├─</span> 余额查不到？exit 2，同样 SIGKILL（失败关闭）
+<span class="r">└─</span> 余额源可插拔：DeepSeek 接口 / 任意打印 JSON 的命令</div>
+    </fieldset>
+
+    <p class="callout">Prompt 会被忘记、被注入、或在重试循环里走不到；<br><b>看门狗是另一个进程，只看余额差值，到线就动手。</b></p>
+  </div>
+
+  <footer class="tmux-bottom">
+    <span class="tag">[wallet] 2.00 元/日 · 全部合成余额</span>
+    <span><b>GitHub 搜 stackpulse-lab</b> · 02 / 04</span>
+  </footer>
+</main>
+</body>
+</html>

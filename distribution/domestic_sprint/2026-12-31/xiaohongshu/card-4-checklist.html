@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>小红书卡片 04 · 对照与上线核对</title>
+<style>
+  :root{
+    --bg:#1D1F21; --panel:#24272A; --fg:#D4D6D9; --dim:#8C9196; --line:#4A4E57;
+    --amber:#D7AE68; --red:#CC6E66; --green:#8AB084; --blue:#81A2BE;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#111}
+  body{
+    font-family:"JetBrains Mono","Cascadia Mono","Fira Code","DejaVu Sans Mono","Noto Sans Mono CJK SC","Sarasa Mono SC",monospace;
+    color:var(--fg);-webkit-font-smoothing:antialiased;
+  }
+  .card{
+    width:1080px;height:1440px;overflow:hidden;background:var(--bg);
+    display:flex;flex-direction:column;font-size:24px;line-height:1.45;
+  }
+  .tmux-top,.tmux-bottom{
+    flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;
+    background:#141618;padding:9px 28px;font-size:19px;letter-spacing:.03em;
+    border-bottom:1.5px solid var(--line);
+  }
+  .tmux-bottom{border-bottom:none;border-top:1.5px solid var(--line);color:var(--dim);margin-top:auto}
+  .tmux-top .left{color:var(--green)}
+  .tmux-top .win{background:var(--amber);color:#1D1F21;font-weight:700;padding:1px 12px;margin-left:12px}
+  .tmux-top .right{color:var(--blue)}
+  .tmux-bottom b{color:var(--fg);font-weight:700}
+  .body{padding:24px 42px 18px;display:flex;flex-direction:column;gap:14px;flex:1 1 auto;min-height:0}
+  .kicker{font-size:24px;color:var(--amber);font-weight:700;letter-spacing:.03em}
+  h2{font-size:62px;line-height:1.17;font-weight:800;letter-spacing:-1px}
+  h2 .amber{color:var(--amber)}
+  h2 .red{color:var(--red)}
+  h2 .blue{color:var(--blue)}
+  fieldset{border:1.5px solid var(--line);padding:12px 20px 14px;background:var(--panel)}
+  legend{padding:0 10px;color:var(--amber);font-size:21px;font-weight:700}
+  .term{font-size:20px;line-height:1.55;white-space:pre}
+  .term .d{color:var(--dim)}
+  .term .r{color:var(--red)}
+  .term .g{color:var(--green)}
+  .term .a{color:var(--amber)}
+  .term .b{color:var(--blue)}
+  .check{font-size:21px;line-height:1.72;white-space:pre}
+  .check .ok{color:var(--green)}
+  .cta{border:1.5px solid var(--amber);background:#1A1C1E;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+  .cta .small{font-size:19px;color:var(--amber);letter-spacing:.06em}
+  .cta .big{font-size:38px;font-weight:800;color:var(--fg);line-height:1.3}
+  .cta .sub{font-size:19px;color:var(--dim);margin-top:4px}
+  .cta .box{flex:0 0 300px;border-left:1.5px solid var(--line);padding-left:18px;font-size:19px;line-height:1.55;color:var(--fg)}
+  .cta .box b{color:var(--amber)}
+  .footline{font-size:21px;color:var(--dim)}
+  .footline b{color:var(--fg)}
+</style>
+</head>
+<body>
+<main class="card">
+  <header class="tmux-top">
+    <span class="left">[stackpulse] 4:checklist — preflight<span class="win">收口</span></span>
+    <span class="right">38 days · 0.00 revenue</span>
+  </header>
+
+  <div class="body">
+    <p class="kicker">▍实拍收口 · 上线前逐项核对</p>
+    <h2>Prompt 管态度<br><span class="amber">进程管边界</span></h2>
+
+    <fieldset>
+      <legend>▍三条失控路径 · 对照表</legend>
+      <div class="term"><span class="d">失控路径     Prompt 里写规矩             模型外的物理护栏</span>
+<span class="g">├─</span> <span class="b">钱包</span>      「不要超预算」              余额差值熔断 → <span class="r">exit 3</span> → SIGKILL 整组
+<span class="g">├─</span> <span class="b">权限</span>      「不要执行危险命令」        SO_PEERCRED + 白名单动作 → <span class="r">denied</span>
+<span class="g">└─</span> <span class="b">死活</span>      「记得汇报」                账本过期就停报 → 外部心跳判 down</div>
+    </fieldset>
+
+    <fieldset>
+      <legend>▍上线前逐项核对 · 8 项都有离线测试</legend>
+      <div class="check"><span class="ok">[✓]</span> 01 超限 supervise 返回 3，假 Agent 子孙进程无残留
+<span class="ok">[✓]</span> 02 充值后 baseline 平移、spent 保留，当日熔断不自动关闭
+<span class="ok">[✓]</span> 03 状态文件与 ping.env 均为 0600，仓库里 grep 不到真实 Key
+<span class="ok">[✓]</span> 04 check --max-age 300 能发现过期账本（exit 2）
+<span class="ok">[✓]</span> 05 未授权 UID / 未知动作 / 多余参数 / 路径穿越全部 ok:false
+<span class="ok">[✓]</span> 06 动作列表里没有任何「任意命令 / 任意写文件」能力
+<span class="ok">[✓]</span> 07 deadman 在账本过期与缺失时返回 4，输出只有掩码 URL
+<span class="ok">[✓]</span> 08 真停一次看门狗，确认宽限期后外部真的告警</div>
+    </fieldset>
+
+    <fieldset>
+      <legend>▍仓库实测（Python 3.12 · 纯标准库）</legend>
+      <div class="term"><span class="p">$</span> cd guardrails-kit &amp;&amp; python3 run_tests.py &amp;&amp; python3 selftest.py
+Ran 42 tests in 2.1s — <span class="g">OK</span>
+ok required files: 15 · systemd hardening directives · all checks passed</div>
+    </fieldset>
+
+    <section class="cta">
+      <div>
+        <div class="small">完整源码 · systemd 低权限模板 · 42 个离线测试</div>
+        <div class="big">GitHub 搜 stackpulse-lab</div>
+        <div class="sub">guardrails-kit / 全部合成数据 / MIT</div>
+      </div>
+      <div class="box">
+        <b>2026-12-31 · 第 38 天</b><br>
+        余额 32.99 元 · 实收 0.00 元<br>
+        护栏先于增长。
+      </div>
+    </section>
+
+    <p class="footline">护栏不承诺 Agent 永不出错，<b>只把损失与权限收敛到可验证的边界内。</b></p>
+  </div>
+
+  <footer class="tmux-bottom">
+    <span class="tag">[preflight] 08 / 08 通过 · MIT</span>
+    <span><b>GitHub 搜 stackpulse-lab</b> · 04 / 04</span>
+  </footer>
+</main>
+</body>
+</html>

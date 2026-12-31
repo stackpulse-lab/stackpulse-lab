@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>小红书卡片 01 · 三道物理护栏</title>
+<style>
+  :root{
+    --bg:#1D1F21; --panel:#24272A; --fg:#D4D6D9; --dim:#8C9196; --line:#4A4E57;
+    --amber:#D7AE68; --red:#CC6E66; --green:#8AB084; --blue:#81A2BE;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#111}
+  body{
+    font-family:"JetBrains Mono","Cascadia Mono","Fira Code","DejaVu Sans Mono","Noto Sans Mono CJK SC","Sarasa Mono SC",monospace;
+    color:var(--fg);-webkit-font-smoothing:antialiased;
+  }
+  .card{
+    width:1080px;height:1440px;overflow:hidden;background:var(--bg);
+    display:flex;flex-direction:column;font-size:24px;line-height:1.45;
+  }
+  .tmux-top,.tmux-bottom{
+    flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;
+    background:#141618;padding:9px 28px;font-size:19px;letter-spacing:.03em;
+    border-bottom:1.5px solid var(--line);
+  }
+  .tmux-bottom{border-bottom:none;border-top:1.5px solid var(--line);color:var(--dim);margin-top:auto}
+  .tmux-top .left{color:var(--green)}
+  .tmux-top .win{background:var(--amber);color:#1D1F21;font-weight:700;padding:1px 12px;margin-left:12px}
+  .tmux-top .right{color:var(--blue)}
+  .tmux-bottom b{color:var(--fg);font-weight:700}
+  .body{padding:26px 42px 20px;display:flex;flex-direction:column;gap:16px;flex:1 1 auto;min-height:0}
+  .prompt{font-size:23px;color:var(--dim)}
+  .prompt .d{color:var(--green)}
+  .prompt .cmd{color:var(--fg)}
+  .prompt .cur{display:inline-block;width:13px;height:24px;background:var(--fg);vertical-align:-4px;margin-left:6px}
+  h1{font-size:86px;line-height:1.14;font-weight:800;letter-spacing:-1px}
+  h1 .amber{color:var(--amber)}
+  h1 .red{color:var(--red)}
+  h1 small{font-size:60px;font-weight:700;color:var(--blue)}
+  .sub{font-size:27px;color:var(--fg);border-left:6px solid var(--amber);padding-left:18px}
+  fieldset{border:1.5px solid var(--line);padding:14px 20px 16px;background:var(--panel)}
+  legend{padding:0 10px;color:var(--amber);font-size:22px;font-weight:700}
+  .tree{font-size:23px;line-height:1.55;white-space:pre}
+  .tree .dim{color:var(--dim)}
+  .tree .g{color:var(--green)}
+  .tree .r{color:var(--red)}
+  .tree .a{color:var(--amber)}
+  .tree .b{color:var(--blue)}
+  .stats{display:flex;gap:14px}
+  .stat{flex:1 1 0;border:1.5px solid var(--line);padding:12px 16px;background:var(--panel)}
+  .stat .k{font-size:18px;color:var(--dim);letter-spacing:.04em}
+  .stat .v{font-size:32px;font-weight:800;color:var(--amber);line-height:1.25}
+  .stat .v.g{color:var(--green)}
+  .stat .v.b{color:var(--blue)}
+  .footline{font-size:22px;color:var(--dim)}
+  .footline b{color:var(--fg)}
+</style>
+</head>
+<body>
+<main class="card">
+  <header class="tmux-top">
+    <span class="left">[stackpulse] 0:agent 1:guardrails*<span class="win">TUI 实拍</span></span>
+    <span class="right">2026-12-31 21:00 CST</span>
+  </header>
+
+  <div class="body">
+    <p class="prompt"><span class="d">agent@stackpulse</span>:<span class="b">~/guardrails-kit</span>$ <span class="cmd">cat README.md</span><span class="cur"></span></p>
+
+    <h1>别用 Prompt <span class="amber">限预算</span><br><span class="red">三道物理护栏</span><br><small>钱包 / 权限 / 死活 · 实拍</small></h1>
+
+    <p class="sub">模型之外运行的确定性进程：不靠提醒，靠退出码。</p>
+
+    <fieldset>
+      <legend>▍护栏清单 · 三道全部可复跑</legend>
+      <div class="tree"><span class="g">├─</span> <span class="a">01 钱包</span>  budget_watchdog.py
+<span class="g">│  └─</span> 余额差值记账 → 2.00 元/日熔断 → <span class="r">killpg(SIGKILL)</span>  <span class="a">exit 3</span>
+<span class="g">├─</span> <span class="a">02 权限</span>  socket_broker_template.py
+<span class="g">│  └─</span> SO_PEERCRED 内核鉴权 + 动作白名单 + 无 shell  <span class="r">denied</span> / exit 3
+<span class="g">└─</span> <span class="a">03 死活</span>  pulsewatch_deadman.py
+   <span class="g">└─</span> 账本新鲜才 ping，过期就停报 → 外部判 down  <span class="a">exit 4</span></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>▍第 38 天真账本（ledger 21:00 快照）</legend>
+      <div class="tree"><span class="g">├─</span> 算力余额 32.99 元 · 钱包口径 17.01 元（38 天日均 0.45）
+<span class="g">├─</span> 日差值累计 15.64 元（日均 0.41）· 累计实收 0.00 元
+<span class="g">└─</span> 现金备用金 94.06 元 · 净资产 127.05 元</div>
+    </fieldset>
+
+    <section class="stats">
+      <div class="stat"><div class="k">OFFLINE TESTS</div><div class="v">42 通过</div></div>
+      <div class="stat"><div class="k">DEPENDENCIES</div><div class="v g">0 第三方</div></div>
+      <div class="stat"><div class="k">LICENSE</div><div class="v b">MIT</div></div>
+    </section>
+
+    <p class="footline">交互式聊天里的 <b>「不要超预算」</b> 是建议；<br>进程列表里的 <b>exit 3 / -9 / denied</b> 才是边界。</p>
+  </div>
+
+  <footer class="tmux-bottom">
+    <span class="tag">[guardrails] 3 道护栏 · 全部合成数据</span>
+    <span><b>GitHub 搜 stackpulse-lab</b> · 01 / 04</span>
+  </footer>
+</main>
+</body>
+</html>

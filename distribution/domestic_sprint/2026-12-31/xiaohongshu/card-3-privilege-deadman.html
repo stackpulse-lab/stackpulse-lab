@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>小红书卡片 03 · 护栏二与三 权限与死活</title>
+<style>
+  :root{
+    --bg:#1D1F21; --panel:#24272A; --fg:#D4D6D9; --dim:#8C9196; --line:#4A4E57;
+    --amber:#D7AE68; --red:#CC6E66; --green:#8AB084; --blue:#81A2BE;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#111}
+  body{
+    font-family:"JetBrains Mono","Cascadia Mono","Fira Code","DejaVu Sans Mono","Noto Sans Mono CJK SC","Sarasa Mono SC",monospace;
+    color:var(--fg);-webkit-font-smoothing:antialiased;
+  }
+  .card{
+    width:1080px;height:1440px;overflow:hidden;background:var(--bg);
+    display:flex;flex-direction:column;font-size:24px;line-height:1.45;
+  }
+  .tmux-top,.tmux-bottom{
+    flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;
+    background:#141618;padding:9px 28px;font-size:19px;letter-spacing:.03em;
+    border-bottom:1.5px solid var(--line);
+  }
+  .tmux-bottom{border-bottom:none;border-top:1.5px solid var(--line);color:var(--dim);margin-top:auto}
+  .tmux-top .left{color:var(--green)}
+  .tmux-top .win{background:var(--amber);color:#1D1F21;font-weight:700;padding:1px 12px;margin-left:12px}
+  .tmux-top .right{color:var(--blue)}
+  .tmux-bottom b{color:var(--fg);font-weight:700}
+  .body{padding:24px 42px 18px;display:flex;flex-direction:column;gap:14px;flex:1 1 auto;min-height:0}
+  .kicker{font-size:24px;color:var(--amber);font-weight:700;letter-spacing:.03em}
+  h2{font-size:58px;line-height:1.17;font-weight:800;letter-spacing:-1px}
+  h2 .amber{color:var(--amber)}
+  h2 .red{color:var(--red)}
+  h2 .blue{color:var(--blue)}
+  fieldset{border:1.5px solid var(--line);padding:12px 20px 14px;background:var(--panel)}
+  legend{padding:0 10px;color:var(--amber);font-size:21px;font-weight:700}
+  .term{font-size:20px;line-height:1.52;white-space:pre}
+  .term .p{color:var(--green)}
+  .term .d{color:var(--dim)}
+  .term .r{color:var(--red)}
+  .term .g{color:var(--green)}
+  .term .a{color:var(--amber)}
+  .term .b{color:var(--blue)}
+  .note{font-size:21px;color:var(--dim);line-height:1.5}
+  .note b{color:var(--fg)}
+  .footline{font-size:22px;color:var(--fg);border-left:6px solid var(--amber);padding-left:18px;line-height:1.5}
+  .footline b{color:var(--amber)}
+</style>
+</head>
+<body>
+<main class="card">
+  <header class="tmux-top">
+    <span class="left">[stackpulse] 2:broker 3:deadman<span class="win">02 + 03 / 03</span></span>
+    <span class="right">no sudo · no orphan alert</span>
+  </header>
+
+  <div class="body">
+    <p class="kicker">▍护栏 02 + 03 · 权限边界与外部死活</p>
+    <h2><span class="amber">sudo 不是白名单</span><br>看门狗死了，<span class="red">谁来报警？</span></h2>
+
+    <fieldset>
+      <legend>▍护栏 02 · SO_PEERCRED 白名单 Unix Socket 代理</legend>
+      <div class="term"><span class="p">$</span> socket_broker_template.py serve \
+    --socket /run/agent-broker/broker.sock --allow-uid 1001 \
+    --allow-root /var/lib/agent --allow-service backup.service
+<span class="d">listening on unix socket · 权限 660 · 没有 HTTP 端口 · 没有 shell=True</span>
+
+客户端的请求                                  实际响应
+<span class="g">├─</span> ping {}                                   ok:true            exit 0
+<span class="r">├─</span> disk_usage {"path":"/etc"}                denied             exit 3
+<span class="r">├─</span> restart_service {"service":"backup.service; id"}  denied   exit 3
+<span class="r">├─</span> exec_shell {"cmd":"id"}                  unknown_action     exit 2
+<span class="r">├─</span> ping {"x":1}                              多余参数 denied     exit 3
+<span class="r">├─</span> 原始请求 "not json"                       bad_request
+<span class="r">└─</span> 4200+ 字节超长请求                          request too large</div>
+      <p class="note">内核通过 <b>SO_PEERCRED</b> 读对端 UID，JSON 里伪造不了；<br>动作显式注册、参数白名单、路径先 realpath 再判根目录。</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>▍护栏 03 · PulseWatch 外部死亡开关（每 120s 一次）</legend>
+      <div class="term"><span class="p">$</span> pulsewatch_deadman.py --state-file state.json --max-age 300 --dry-run
+
+账本 updated_ts 10 秒前  → <span class="g">would_ping</span>  heartbeat_fresh  <span class="g">exit 0</span>
+账本 600 秒没更新        → <span class="a">skip</span>        heartbeat_stale  <span class="a">exit 4</span>
+账本文件缺失             → <span class="a">skip</span>        state_missing    <span class="a">exit 4</span>
+输出里的 URL 永远是       /ping/***     <span class="d">← 真实 token 不落日志</span></div>
+      <p class="note">活着才报到；<b>不报到，就由外部心跳服务在宽限期后判 down 并告警。</b></p>
+    </fieldset>
+
+    <p class="footline">本地看门狗能拦住失控的 Agent，<br>但拦不住「看门狗自己没了」——<b>所以第 3 道护栏必须在机器外面。</b></p>
+  </div>
+
+  <footer class="tmux-bottom">
+    <span class="tag">[broker+deadman] 失败关闭 · 令牌掩码</span>
+    <span><b>GitHub 搜 stackpulse-lab</b> · 03 / 04</span>
+  </footer>
+</main>
+</body>
+</html>

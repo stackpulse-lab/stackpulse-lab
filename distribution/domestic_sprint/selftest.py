@@ -12,7 +12,8 @@
    自 2026-12-30 起标题严格 <=20 字、置顶评论严格 <=160 字、零域名；
 4. 知乎正文：仅末尾一个合规 GitHub 链接，正文有足够篇幅；
 5. 2026-12-29 专项：4 张卡片齐全且关键账本数据一致；
-6. 2026-12-30 专项：4 张卡片齐全且第 37 天账本/状态机关键数据一致。
+6. 2026-12-30 专项：4 张卡片齐全且第 37 天账本/状态机关键数据一致；
+7. 2026-12-31 专项：4 张卡片齐全且三道物理护栏实拍关键输出/第 38 天账本数据一致。
 """
 
 from __future__ import annotations
@@ -202,6 +203,19 @@ SPECIAL_DAY_30_CARDS = [
     "card-3-state-machine.html",
     "card-4-checklist.html",
 ]
+SPECIAL_DAY_31 = {
+    "17.01", "15.64", "32.99", "127.05", "0.00", "0.45", "0.41",
+    "42", "exit 3", "exit 4", "exit 2", "SIGKILL", "-9", "no orphan",
+    "baseline", "47.00", "SO_PEERCRED", "denied", "unknown_action",
+    "heartbeat_stale", "state_missing", "would_ping", "ping/***", "0600",
+    "GitHub 搜 stackpulse-lab",
+}
+SPECIAL_DAY_31_CARDS = [
+    "card-1-cover.html",
+    "card-2-wallet.html",
+    "card-3-privilege-deadman.html",
+    "card-4-checklist.html",
+]
 
 
 def main() -> int:
@@ -284,6 +298,25 @@ def main() -> int:
                 errors.append(f"2026-12-30 cards: missing key data/guidance {token!r}")
         if "hook.kogasa.xyz" in joined30 or DOMAIN_RE.search(joined30):
             errors.append("2026-12-30 cards: must not contain any domain (GitHub search only)")
+
+    # 2026-12-31 专项：4 张卡片齐全 + 三道物理护栏实拍输出/第 38 天账本数据一致 + 零域名
+    xhs31 = ROOT / "2026-12-31" / "xiaohongshu"
+    if not xhs31.is_dir():
+        errors.append("2026-12-31/xiaohongshu: missing directory")
+    else:
+        for name in SPECIAL_DAY_31_CARDS:
+            if not (xhs31 / name).is_file():
+                errors.append(f"2026-12-31/xiaohongshu: missing {name}")
+        joined31 = "\n".join(
+            (xhs31 / name).read_text(encoding="utf-8")
+            for name in SPECIAL_DAY_31_CARDS
+            if (xhs31 / name).is_file()
+        )
+        for token in sorted(SPECIAL_DAY_31):
+            if token not in joined31:
+                errors.append(f"2026-12-31 cards: missing key data/guidance {token!r}")
+        if "hook.kogasa.xyz" in joined31 or DOMAIN_RE.search(joined31):
+            errors.append("2026-12-31 cards: must not contain any domain (GitHub search only)")
 
     if errors:
         print("domestic_sprint selftest FAILED:")
