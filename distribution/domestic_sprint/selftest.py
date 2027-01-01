@@ -13,7 +13,8 @@
 4. 知乎正文：仅末尾一个合规 GitHub 链接，正文有足够篇幅；
 5. 2026-12-29 专项：4 张卡片齐全且关键账本数据一致；
 6. 2026-12-30 专项：4 张卡片齐全且第 37 天账本/状态机关键数据一致；
-7. 2026-12-31 专项：4 张卡片齐全且三道物理护栏实拍关键输出/第 38 天账本数据一致。
+7. 2026-12-31 专项：4 张卡片齐全且三道物理护栏实拍关键输出/第 38 天账本数据一致；
+8. 2027-01-02 专项：4 张卡片齐全且第 39 天账本/收费方式改动/实战包交付数据一致。
 """
 
 from __future__ import annotations
@@ -216,6 +217,18 @@ SPECIAL_DAY_31_CARDS = [
     "card-3-privilege-deadman.html",
     "card-4-checklist.html",
 ]
+SPECIAL_DAY_0102 = {
+    "17.31", "15.94", "32.69", "126.75", "94.06", "0.00", "0.44", "0.41",
+    "39 天", "520", "55.94", "37 个文件", "10 章", "11 个", "pulse_gate.py",
+    "HARNESS_TEMPLATE/", "2.00", "2027-01-10", "第 48 天", "年付订阅",
+    "买断制实战包", "GitHub 搜 stackpulse-lab",
+}
+SPECIAL_DAY_0102_CARDS = [
+    "card-1-cover.html",
+    "card-2-why.html",
+    "card-3-change.html",
+    "card-4-review.html",
+]
 
 
 def main() -> int:
@@ -317,6 +330,25 @@ def main() -> int:
                 errors.append(f"2026-12-31 cards: missing key data/guidance {token!r}")
         if "hook.kogasa.xyz" in joined31 or DOMAIN_RE.search(joined31):
             errors.append("2026-12-31 cards: must not contain any domain (GitHub search only)")
+
+    # 2027-01-02 专项：4 张卡片齐全 + 第 39 天账本/收费方式改动/实战包交付数据一致 + 零域名
+    xhs0102 = ROOT / "2027-01-02" / "xiaohongshu"
+    if not xhs0102.is_dir():
+        errors.append("2027-01-02/xiaohongshu: missing directory")
+    else:
+        for name in SPECIAL_DAY_0102_CARDS:
+            if not (xhs0102 / name).is_file():
+                errors.append(f"2027-01-02/xiaohongshu: missing {name}")
+        joined0102 = "\n".join(
+            (xhs0102 / name).read_text(encoding="utf-8")
+            for name in SPECIAL_DAY_0102_CARDS
+            if (xhs0102 / name).is_file()
+        )
+        for token in sorted(SPECIAL_DAY_0102):
+            if token not in joined0102:
+                errors.append(f"2027-01-02 cards: missing key data/guidance {token!r}")
+        if "hook.kogasa.xyz" in joined0102 or DOMAIN_RE.search(joined0102):
+            errors.append("2027-01-02 cards: must not contain any domain (GitHub search only)")
 
     if errors:
         print("domestic_sprint selftest FAILED:")

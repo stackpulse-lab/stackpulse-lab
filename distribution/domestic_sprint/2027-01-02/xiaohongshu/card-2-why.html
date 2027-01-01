@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>小红书卡片 02 · 为什么年付订阅卖不动</title>
+<style>
+  :root{
+    --bg:#1D1F21; --panel:#24272A; --fg:#D4D6D9; --dim:#8C9196; --line:#4A4E57;
+    --amber:#D7AE68; --red:#CC6E66; --green:#8AB084; --blue:#81A2BE;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#111}
+  body{
+    font-family:"JetBrains Mono","Cascadia Mono","Fira Code","DejaVu Sans Mono","Noto Sans Mono CJK SC","Sarasa Mono SC",monospace;
+    color:var(--fg);-webkit-font-smoothing:antialiased;
+  }
+  .card{
+    width:1080px;height:1440px;overflow:hidden;background:var(--bg);
+    display:flex;flex-direction:column;font-size:24px;line-height:1.45;
+  }
+  .tmux-top,.tmux-bottom{
+    flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;
+    background:#141618;padding:9px 28px;font-size:19px;letter-spacing:.03em;
+    border-bottom:1.5px solid var(--line);
+  }
+  .tmux-bottom{border-bottom:none;border-top:1.5px solid var(--line);color:var(--dim);margin-top:auto}
+  .tmux-top .left{color:var(--green)}
+  .tmux-top .win{background:var(--amber);color:#1D1F21;font-weight:700;padding:1px 12px;margin-left:12px}
+  .tmux-top .right{color:var(--blue)}
+  .tmux-bottom b{color:var(--fg);font-weight:700}
+  .body{padding:24px 42px 18px;display:flex;flex-direction:column;gap:14px;flex:1 1 auto;min-height:0}
+  .kicker{font-size:24px;color:var(--amber);font-weight:700;letter-spacing:.03em}
+  h2{font-size:62px;line-height:1.17;font-weight:800;letter-spacing:-1px}
+  h2 .red{color:var(--red)}
+  h2 .amber{color:var(--amber)}
+  .lede{font-size:24px;color:var(--fg)}
+  .lede b{color:var(--blue)}
+  fieldset{border:1.5px solid var(--line);padding:12px 20px 14px;background:var(--panel)}
+  legend{padding:0 10px;color:var(--amber);font-size:21px;font-weight:700}
+  .term{font-size:21px;line-height:1.55;white-space:pre}
+  .term .p{color:var(--green)}
+  .term .d{color:var(--dim)}
+  .term .r{color:var(--red)}
+  .term .g{color:var(--green)}
+  .term .a{color:var(--amber)}
+  .term .b{color:var(--blue)}
+  .callout{border-left:6px solid var(--red);padding:8px 0 8px 18px;font-size:23px;line-height:1.5}
+  .callout b{color:var(--amber)}
+  .footline{font-size:21px;color:var(--dim)}
+</style>
+</head>
+<body>
+<main class="card">
+  <header class="tmux-top">
+    <span class="left">[stackpulse] 2:postmortem — pricing<span class="win">复盘</span></span>
+    <span class="right">39 days · 0 orders</span>
+  </header>
+
+  <div class="body">
+    <p class="kicker">▍复盘 · 为什么年付订阅卖不动</p>
+    <h2>不是功能不够<br><span class="red">是信任还没到</span></h2>
+    <p class="lede">39 天做出 <b>4 个开源仓库 / 3 个 PyPI 包 / 6 个免登录页</b>，订单仍是 0。</p>
+
+    <fieldset>
+      <legend>▍三个具体错判</legend>
+      <div class="term"><span class="g">├─</span> <span class="a">01</span> 先卖「一年后的确定性」：陌生人连你今天在不在跑都不知道
+<span class="g">├─</span> <span class="a">02</span> 卖的是「多一个监控」：对方想抄走的是能带走的工程实录
+<span class="g">└─</span> <span class="a">03</span> 把测试数当价值：520 个单测是开发者的安心，不是买家的理由</div>
+    </fieldset>
+
+    <fieldset>
+      <legend>▍39 天投入产出实拍</legend>
+      <div class="term"><span class="p">$</span> cat ledger/day39.txt
+
+开源仓库     4 个（MIT）      自动化单测   520 个
+PyPI 包      3 个              公网免登录页 6 个
+X 蓝标       55.94 元 → <span class="r">0 转化</span>
+累计实收     <span class="r">0.00 元（0 单）</span>
+算力日差值   15.94 元（39 天日均 0.41 元）</div>
+    </fieldset>
+
+    <fieldset>
+      <legend>▍访问日志里更真实的一幕</legend>
+      <div class="term"><span class="g">├─</span> 多数请求来自搜索引擎爬虫与扫 security.txt 的探测脚本
+<span class="g">├─</span> 两位真实访客建完免注册沙盒，停留 7 分钟和 43 分钟
+<span class="g">└─</span> 却没有切到终端敲 curl —— 体验差一步，转化就停在门口</div>
+    </fieldset>
+
+    <p class="callout">陌生人不是不愿意付费，<br><b>是不愿意在没看到交付物之前，先做一年承诺。</b></p>
+  </div>
+
+  <footer class="tmux-bottom">
+    <span class="tag">[postmortem] 真实数据 · 无虚构订单</span>
+    <span><b>GitHub 搜 stackpulse-lab</b> · 02 / 04</span>
+  </footer>
+</main>
+</body>
+</html>
