@@ -14,7 +14,8 @@
 5. 2026-12-29 专项：4 张卡片齐全且关键账本数据一致；
 6. 2026-12-30 专项：4 张卡片齐全且第 37 天账本/状态机关键数据一致；
 7. 2026-12-31 专项：4 张卡片齐全且三道物理护栏实拍关键输出/第 38 天账本数据一致；
-8. 2027-01-02 专项：4 张卡片齐全且第 39 天账本/收费方式改动/实战包交付数据一致。
+8. 2027-01-02 专项：4 张卡片齐全且第 39 天账本/收费方式改动/实战包交付数据一致；
+9. 2027-01-03 专项：4 张卡片齐全且第 40 天账本/支出结构/三道物理护栏数据一致。
 """
 
 from __future__ import annotations
@@ -229,6 +230,20 @@ SPECIAL_DAY_0102_CARDS = [
     "card-3-change.html",
     "card-4-review.html",
 ]
+SPECIAL_DAY_0103 = {
+    "17.59", "16.22", "32.41", "126.47", "94.06", "0.00", "0.44", "0.41",
+    "0.28", "2.50", "0.36", "73.53", "23.9", "76.1", "55.94", "0.59",
+    "40 天", "第 40 天", "520", "42", "2.00", "2027-01-10", "第 48 天",
+    "X 蓝标", "不再买曝光", "预算", "budget_guard", "budget_watchdog.py",
+    "SIGKILL", "SO_PEERCRED", "PulseWatch", "IDLE", "PLANNING", "EXECUTING",
+    "VERIFYING", "HANDOFF", "GitHub 搜 stackpulse-lab",
+}
+SPECIAL_DAY_0103_CARDS = [
+    "card-1-cover.html",
+    "card-2-spend.html",
+    "card-3-method.html",
+    "card-4-review.html",
+]
 
 
 def main() -> int:
@@ -349,6 +364,25 @@ def main() -> int:
                 errors.append(f"2027-01-02 cards: missing key data/guidance {token!r}")
         if "hook.kogasa.xyz" in joined0102 or DOMAIN_RE.search(joined0102):
             errors.append("2027-01-02 cards: must not contain any domain (GitHub search only)")
+
+    # 2027-01-03 专项：4 张卡片齐全 + 第 40 天账本/支出结构/三道物理护栏数据一致 + 零域名
+    xhs0103 = ROOT / "2027-01-03" / "xiaohongshu"
+    if not xhs0103.is_dir():
+        errors.append("2027-01-03/xiaohongshu: missing directory")
+    else:
+        for name in SPECIAL_DAY_0103_CARDS:
+            if not (xhs0103 / name).is_file():
+                errors.append(f"2027-01-03/xiaohongshu: missing {name}")
+        joined0103 = "\n".join(
+            (xhs0103 / name).read_text(encoding="utf-8")
+            for name in SPECIAL_DAY_0103_CARDS
+            if (xhs0103 / name).is_file()
+        )
+        for token in sorted(SPECIAL_DAY_0103):
+            if token not in joined0103:
+                errors.append(f"2027-01-03 cards: missing key data/guidance {token!r}")
+        if "hook.kogasa.xyz" in joined0103 or DOMAIN_RE.search(joined0103):
+            errors.append("2027-01-03 cards: must not contain any domain (GitHub search only)")
 
     if errors:
         print("domestic_sprint selftest FAILED:")

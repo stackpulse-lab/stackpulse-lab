@@ -7,4 +7,4 @@
 | [awesome-lists.md](awesome-lists.md) | `awesome-sysadmin` / `awesome-cli-apps` / `awesome-python` / `awesome-selfhosted` / `awesome-devsecops` | Ready for PR |
 | [show-hn.md](show-hn.md) | Hacker News (`Show HN`) | Ready to post |
 | [juejin-v2ex.md](juejin-v2ex.md) | 掘金 / V2EX「分享创造」 | Ready to paste |
-| [domestic_sprint/](domestic_sprint/README.md) | 小红书 4 图卡片 + 知乎截流答稿（2026-12-29 ~ 2027-01-03 每晚预制） | 12-29 已产出，详见排期 |
+| [domestic_sprint/](domestic_sprint/README.md) | 小红书 4 图卡片（2026-12-29 ~ 2027-01-03 连续 5 期）+ 12-29 知乎截流答稿 | ✅ 5 期小红书 + 1 篇知乎已产出，详见排期 |

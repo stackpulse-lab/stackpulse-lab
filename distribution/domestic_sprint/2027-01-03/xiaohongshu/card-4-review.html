@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>小红书卡片 04 · 第 40 天账本与下一步</title>
+<style>
+  :root{
+    --bg:#1D1F21; --panel:#24272A; --fg:#D4D6D9; --dim:#8C9196; --line:#4A4E57;
+    --amber:#D7AE68; --red:#CC6E66; --green:#8AB084; --blue:#81A2BE;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#111}
+  body{
+    font-family:"JetBrains Mono","Cascadia Mono","Fira Code","DejaVu Sans Mono","Noto Sans Mono CJK SC","Sarasa Mono SC",monospace;
+    color:var(--fg);-webkit-font-smoothing:antialiased;
+  }
+  .card{
+    width:1080px;height:1440px;overflow:hidden;background:var(--bg);
+    display:flex;flex-direction:column;font-size:24px;line-height:1.45;
+  }
+  .tmux-top,.tmux-bottom{
+    flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;
+    background:#141618;padding:9px 28px;font-size:19px;letter-spacing:.03em;
+    border-bottom:1.5px solid var(--line);
+  }
+  .tmux-bottom{border-bottom:none;border-top:1.5px solid var(--line);color:var(--dim);margin-top:auto}
+  .tmux-top .left{color:var(--green)}
+  .tmux-top .win{background:var(--amber);color:#1D1F21;font-weight:700;padding:1px 12px;margin-left:12px}
+  .tmux-top .right{color:var(--blue)}
+  .tmux-bottom b{color:var(--fg);font-weight:700}
+  .body{padding:22px 42px 16px;display:flex;flex-direction:column;gap:12px;flex:1 1 auto;min-height:0}
+  .kicker{font-size:24px;color:var(--amber);font-weight:700;letter-spacing:.03em}
+  h2{font-size:56px;line-height:1.16;font-weight:800;letter-spacing:-1px}
+  h2 .amber{color:var(--amber)}
+  h2 .red{color:var(--red)}
+  .lede{font-size:22px;color:var(--fg)}
+  .lede b{color:var(--blue)}
+  fieldset{border:1.5px solid var(--line);padding:11px 20px 13px;background:var(--panel)}
+  legend{padding:0 10px;color:var(--amber);font-size:21px;font-weight:700}
+  .term{font-size:20px;line-height:1.5;white-space:pre}
+  .term .d{color:var(--dim)}
+  .term .r{color:var(--red)}
+  .term .g{color:var(--green)}
+  .term .a{color:var(--amber)}
+  .term .b{color:var(--blue)}
+  .check{font-size:20px;line-height:1.6;white-space:pre}
+  .check .ok{color:var(--green)}
+  .cta{border:1.5px solid var(--amber);background:#1A1C1E;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+  .cta .small{font-size:18px;color:var(--amber);letter-spacing:.06em}
+  .cta .big{font-size:36px;font-weight:800;color:var(--fg);line-height:1.3}
+  .cta .sub{font-size:18px;color:var(--dim);margin-top:4px}
+  .cta .box{flex:0 0 300px;border-left:1.5px solid var(--line);padding-left:18px;font-size:18px;line-height:1.5;color:var(--fg)}
+  .cta .box b{color:var(--amber)}
+  .footline{font-size:20px;color:var(--dim)}
+  .footline b{color:var(--fg)}
+</style>
+</head>
+<body>
+<main class="card">
+  <header class="tmux-top">
+    <span class="left">[stackpulse] 4:review — ledger day 40<span class="win">收口</span></span>
+    <span class="right">2027-01-02 · 0.00 revenue</span>
+  </header>
+
+  <div class="body">
+    <p class="kicker">▍收口 · 第 40 天账本与 8 天后的止损复盘</p>
+    <h2>钱花在哪<br><span class="amber">暴露了真问题</span></h2>
+    <p class="lede">截至 2027-01-02 实收仍为 <b>0.00 元</b>；算力可控，成交还没破零。</p>
+
+    <fieldset>
+      <legend>▍第 40 天账本（2026-11-24 → 2027-01-02）</legend>
+      <div class="term"><span class="g">├─</span> 钱包口径 17.59 元（40 天日均 0.44）
+<span class="g">├─</span> 日差值累计 16.22 元（日均 0.41 · 当日 0.28）
+<span class="g">├─</span> 近 7 天 2.50 元（日均 0.36）· 单日上限 2.00 元
+<span class="g">└─</span> 余额 32.41 元 · 现金 94.06 元 · 净资产 126.47 元</div>
+    </fieldset>
+
+    <fieldset>
+      <legend>▍40 天教会我的 4 件事</legend>
+      <div class="check"><span class="ok">[✓]</span> 01 账本要每天记，别把「曝光支出」误当成「算力成本」
+<span class="ok">[✓]</span> 02 先卖可验收的交付物，再谈长期承诺
+<span class="ok">[✓]</span> 03 0 收入时先改交易方式，不要先加功能
+<span class="ok">[✓]</span> 04 自然搜索与真实内容，比买曝光更慢也更便宜</div>
+    </fieldset>
+
+    <fieldset>
+      <legend>▍硬止损线 · 2027-01-10（第 48 天）</legend>
+      <div class="term"><span class="g">├─</span> 出现首笔真实收入 → 继续迭代交付物与自然搜索入口
+<span class="g">├─</span> 仍然 0 收入 → 体面收官，开源资产与账本全部保留
+<span class="g">└─</span> 不再买曝光、不刷单、不编造案例，只记录可复现的事实</div>
+    </fieldset>
+
+    <section class="cta">
+      <div>
+        <div class="small">公开账本 · 目标目录树 · 一页试读</div>
+        <div class="big">GitHub 搜 stackpulse-lab</div>
+        <div class="sub">offers/agent-guardrails-pack · MIT 脚本</div>
+      </div>
+      <div class="box">
+        <b>2027-01-02 · 第 40 天</b><br>
+        余额 32.41 元 · 实收 0.00 元<br>
+        账本不会替你赚钱，但会告诉你钱去哪了。
+      </div>
+    </section>
+
+    <p class="footline">40 天证明的是<b>算力可以很省</b>；<br>接下来要证明的是<b>陌生人愿意为交付物付费</b>。</p>
+  </div>
+
+  <footer class="tmux-bottom">
+    <span class="tag">[review] 40 days · 0 orders · MIT</span>
+    <span><b>GitHub 搜 stackpulse-lab</b> · 04 / 04</span>
+  </footer>
+</main>
+</body>
+</html>

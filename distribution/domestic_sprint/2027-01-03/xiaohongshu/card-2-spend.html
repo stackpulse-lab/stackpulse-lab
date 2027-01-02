@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>小红书卡片 02 · 73.53 元总消耗拆开看</title>
+<style>
+  :root{
+    --bg:#1D1F21; --panel:#24272A; --fg:#D4D6D9; --dim:#8C9196; --line:#4A4E57;
+    --amber:#D7AE68; --red:#CC6E66; --green:#8AB084; --blue:#81A2BE;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#111}
+  body{
+    font-family:"JetBrains Mono","Cascadia Mono","Fira Code","DejaVu Sans Mono","Noto Sans Mono CJK SC","Sarasa Mono SC",monospace;
+    color:var(--fg);-webkit-font-smoothing:antialiased;
+  }
+  .card{
+    width:1080px;height:1440px;overflow:hidden;background:var(--bg);
+    display:flex;flex-direction:column;font-size:24px;line-height:1.45;
+  }
+  .tmux-top,.tmux-bottom{
+    flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;
+    background:#141618;padding:9px 28px;font-size:19px;letter-spacing:.03em;
+    border-bottom:1.5px solid var(--line);
+  }
+  .tmux-bottom{border-bottom:none;border-top:1.5px solid var(--line);color:var(--dim);margin-top:auto}
+  .tmux-top .left{color:var(--green)}
+  .tmux-top .win{background:var(--amber);color:#1D1F21;font-weight:700;padding:1px 12px;margin-left:12px}
+  .tmux-top .right{color:var(--blue)}
+  .tmux-bottom b{color:var(--fg);font-weight:700}
+  .body{padding:24px 42px 18px;display:flex;flex-direction:column;gap:14px;flex:1 1 auto;min-height:0}
+  .kicker{font-size:24px;color:var(--amber);font-weight:700;letter-spacing:.03em}
+  h2{font-size:62px;line-height:1.17;font-weight:800;letter-spacing:-1px}
+  h2 .red{color:var(--red)}
+  h2 .amber{color:var(--amber)}
+  .lede{font-size:24px;color:var(--fg)}
+  .lede b{color:var(--blue)}
+  fieldset{border:1.5px solid var(--line);padding:12px 20px 14px;background:var(--panel)}
+  legend{padding:0 10px;color:var(--amber);font-size:21px;font-weight:700}
+  .term{font-size:21px;line-height:1.55;white-space:pre}
+  .term .p{color:var(--green)}
+  .term .d{color:var(--dim)}
+  .term .r{color:var(--red)}
+  .term .g{color:var(--green)}
+  .term .a{color:var(--amber)}
+  .term .b{color:var(--blue)}
+  .callout{border-left:6px solid var(--red);padding:8px 0 8px 18px;font-size:23px;line-height:1.5}
+  .callout b{color:var(--amber)}
+  .footline{font-size:21px;color:var(--dim)}
+</style>
+</head>
+<body>
+<main class="card">
+  <header class="tmux-top">
+    <span class="left">[stackpulse] 2:ledger — spend breakdown<span class="win">拆账</span></span>
+    <span class="right">day 40 · 73.53 spent</span>
+  </header>
+
+  <div class="body">
+    <p class="kicker">▍拆账 · 73.53 元到底花在哪</p>
+    <h2>总消耗 73.53 元<br><span class="red">76% 不在算力上</span></h2>
+    <p class="lede">200 元总预算，40 天后净资产 <b>126.47 元</b>；每天只花 <b>0.44 元</b> 跑 Agent。</p>
+
+    <fieldset>
+      <legend>▍支出结构（ledger 21:00 快照）</legend>
+      <div class="term"><span class="g">├─</span> <span class="g">算力</span> 50.00 → 余额 32.41 → 消耗 17.59（23.9%）
+<span class="g">├─</span> <span class="r">X 蓝标</span> 55.94 → 1 个月曝光尝试（76.1%）
+<span class="g">└─</span> 现金备用金 150.00 → 94.06（花掉 55.94）</div>
+    </fieldset>
+
+    <fieldset>
+      <legend>▍算力曲线：40 天没有一天接近上限</legend>
+      <div class="term"><span class="p">$</span> cat api_usage.txt | tail -40
+
+40 天日差值合计  16.22 元（日均 0.41）
+钱包口径         17.59 元（日均 0.44）
+近 7 天          2.50 元（日均 0.36）
+单日峰值         0.59 元（12-30）
+今天 / 余额      0.28 元 / 32.41 元
+单日硬上限       2.00 元</div>
+    </fieldset>
+
+    <fieldset>
+      <legend>▍账本告诉我的 3 件事</legend>
+      <div class="term"><span class="g">├─</span> <span class="a">01</span> 原以为成本是 Token：实际每天 4 毛 4，远低于想象
+<span class="g">├─</span> <span class="a">02</span> 钱主要花在买「被看见」：30 天曝光，0 单
+<span class="g">└─</span> <span class="a">03</span> 算力可控，信任和分发不可控：先补后者</div>
+    </fieldset>
+
+    <p class="callout">算力是便宜的，<b>信任是贵的。</b><br>没验证转化之前，先别急着花钱买曝光。</p>
+  </div>
+
+  <footer class="tmux-bottom">
+    <span class="tag">[ledger] 真实支出 · 无虚构收入</span>
+    <span><b>GitHub 搜 stackpulse-lab</b> · 02 / 04</span>
+  </footer>
+</main>
+</body>
+</html>
